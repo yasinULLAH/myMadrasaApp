@@ -31,6 +31,7 @@ Overrides:
 You can also drop a file named ".pwa-skip" into a folder to always block it.
 """
 
+import fnmatch
 import json
 import os
 import re
@@ -38,10 +39,13 @@ import sys
 import time
 import traceback
 
-VERSION = "2.1.0"
+VERSION = "3.0.0"
 
 SOURCE_LOGO_PATH = r"C:\Users\Yasin\Downloads\Yasin Soft\logo.png"
-PROJECT_DIR = os.path.dirname(os.path.abspath(__file__))
+# A wrapper (for example scripts/build-pwa.py) can point the build at the
+# folder that really holds the app instead of the script's own folder.
+PROJECT_DIR = os.path.abspath(
+    os.environ.get("PWA_PROJECT_DIR") or os.path.dirname(os.path.abspath(__file__)))
 
 APP_NAME = "My Web App"
 SHORT_NAME = "WebApp"
@@ -67,6 +71,12 @@ SKIP_DIRS = {
     ".git", ".svn", ".hg", "node_modules", "__pycache__", ".idea", ".vscode",
     ".sass-cache", ".parcel-cache", ".next", ".nuxt", ".cache",
     "bower_components", "__MACOSX", "$RECYCLE.BIN", "System Volume Information",
+    # Packaging / browser-profile leftovers: cached copies of the app, never the
+    # app itself. Caching them wastes the whole offline quota.
+    "android_project", "intermediates", "webcache", "release-assets", "release",
+    "dist-native", "electron-build",
+    # Build outputs of the app itself: they are stale copies, never assets.
+    "build", "dist", "out", "target",
 }
 
 ROOT_DIR_NAMES = {
@@ -87,10 +97,28 @@ THEME_META_RE = re.compile(
 REGISTER_SRC_RE = re.compile(
     r'<script\b[^>]*\bsrc\s*=\s*(["\'])[^"\']*pwa-register[^"\']*\1[^>]*>'
     r'\s*</script\s*>', re.IGNORECASE)
-INLINE_SW_RE = re.compile(
-    r'<script\b(?![^>]*\bsrc\s*=)[^>]*>(?:(?!</script>).)*?'
-    r'(?:workbox-window|navigator\.serviceWorker|wb\.register|messageSW)'
-    r'(?:(?!</script>).)*?</script\s*>', re.IGNORECASE | re.DOTALL)
+# Inline scripts that merely *mention* the service worker API must never be
+# deleted: a single-file app keeps its whole logic in one <script>, and it
+# usually calls navigator.serviceWorker.register() itself. Deleting it turns the
+# app into an empty page. Only small, purpose-built registration snippets are
+# removed, anything bigger is left alone.
+INLINE_SW_MAX_CHARS = 4000
+INLINE_SW_BLOCK_RE = re.compile(
+    r'<script\b(?![^>]*\bsrc\s*=)[^>]*>(?:(?!</script>).)*?</script\s*>',
+    re.IGNORECASE | re.DOTALL)
+INLINE_SW_MARKER_RE = re.compile(
+    r'workbox-window|navigator\s*\.\s*serviceWorker|wb\.register|messageSW',
+    re.IGNORECASE)
+
+
+def strip_inline_sw_registration(html):
+    """Remove only small inline service-worker registration snippets."""
+    def _replace(match):
+        block = match.group(0)
+        if len(block) > INLINE_SW_MAX_CHARS:
+            return block
+        return "" if INLINE_SW_MARKER_RE.search(block) else block
+    return INLINE_SW_BLOCK_RE.sub(_replace, html)
 
 try:
     from PIL import Image, ImageDraw, ImageFont
@@ -184,6 +212,15 @@ def _has_builder_script(folder):
     return False
 
 
+BACKUP_DIR_PREFIXES = ("backup", "copy of", "copy -", "copy_", "old ", "archive",
+                       "test the", "test-", "test_", "before pwa", "legacy")
+
+
+def _looks_like_backup_dir(name):
+    n = (name or "").strip().lower()
+    return any(n.startswith(prefix) for prefix in BACKUP_DIR_PREFIXES)
+
+
 def detect_server_root(project_dir):
     """Return a human readable reason if this folder must not be built, else None."""
     norm = os.path.normpath(project_dir)
@@ -214,6 +251,11 @@ def detect_server_root(project_dir):
     child_apps = 0
     child_builders = 0
     for child in children:
+        # "backup"/"copy of"/"old" folders usually hold stale duplicates of the
+        # same app (sometimes with an old builder inside) - they must not make
+        # the real app look like a collection root.
+        if _looks_like_backup_dir(os.path.basename(child)):
+            continue
         if _has_html_within(child, 2):
             child_apps += 1
         if _has_builder_script(child):
@@ -263,14 +305,16 @@ def load_logo():
         print("[WARN] Pillow is not installed -> icons cannot be generated.")
         print("       Install it with:  pip install pillow")
         return None
+    # The app's own artwork always wins; the shared logo is only a fallback so a
+    # rebuild never stamps one project's brand onto another project.
     candidates = [
-        SOURCE_LOGO_PATH,
         os.path.join(PROJECT_DIR, "logo.png"),
         os.path.join(PROJECT_DIR, "logo.jpg"),
         os.path.join(PROJECT_DIR, "logo.jpeg"),
         os.path.join(PROJECT_DIR, "icon.png"),
         os.path.join(PROJECT_DIR, "icon-512.png"),
         os.path.join(PROJECT_DIR, "favicon.png"),
+        SOURCE_LOGO_PATH,
     ]
     for candidate in candidates:
         if candidate and os.path.isfile(candidate):
@@ -355,9 +399,21 @@ def generate_icons(out_dir, logo):
 # ---------------------------------------------------------------------------
 # 2. Files / offline cache list
 # ---------------------------------------------------------------------------
+def load_ignore_patterns(project_dir):
+    """Optional '.pwaignore': one glob per line, keeps files out of the cache."""
+    path = os.path.join(project_dir, ".pwaignore")
+    try:
+        with open(path, "r", encoding="utf-8") as handle:
+            return [line.strip() for line in handle
+                    if line.strip() and not line.strip().startswith("#")]
+    except Exception:
+        return []
+
+
 def scan_project(project_dir):
     """Return (html_files, cache_urls) for real web assets only."""
     html_files, urls = [], []
+    ignores = load_ignore_patterns(project_dir)
     max_bytes = MAX_PRECACHE_MB * 1024 * 1024
     skip_names = {"sw.js", "version.json", os.path.basename(__file__).lower()}
     seen = set()
@@ -374,6 +430,10 @@ def scan_project(project_dir):
             if ext in HTML_EXTS and rel.lower() != "offline.html":
                 html_files.append(full)
             if name.lower() in skip_names or ext not in PRECACHE_EXTS:
+                continue
+            if any(fnmatch.fnmatch(rel, pattern) or fnmatch.fnmatch(name, pattern)
+                   for pattern in ignores):
+                print("[SKIP] .pwaignore: %s" % rel)
                 continue
             if rel in seen:
                 continue
@@ -421,6 +481,17 @@ def choose_start_file(html_files, out_dir):
     return start, rel
 
 
+def load_existing_manifest(out_dir):
+    """Read manifest.json if present so a rebuild keeps the app's branding."""
+    path = os.path.join(out_dir, "manifest.json")
+    try:
+        with open(path, "r", encoding="utf-8") as handle:
+            data = json.load(handle)
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
 def create_manifest(out_dir, html_files, icons):
     print("\n[2/6] manifest.json")
     start_file, start_url = choose_start_file(html_files, out_dir)
@@ -428,27 +499,31 @@ def create_manifest(out_dir, html_files, icons):
     if title:
         print("Title: %s" % title)
 
-    name = title or APP_NAME
-    short_name = title or SHORT_NAME
-    if len(short_name) > 12:
-        cut = short_name[:12]
-        if " " in cut:
-            cut = cut.rsplit(" ", 1)[0]
-        short_name = cut.strip() or short_name[:12].strip()
+    previous = load_existing_manifest(out_dir)
+    name = previous.get("name") or title or APP_NAME
+    # An existing manifest's short_name is curated by hand - never truncate it.
+    short_name = previous.get("short_name") or ""
+    if not short_name:
+        short_name = title or SHORT_NAME
+        if len(short_name) > 12:
+            cut = short_name[:12]
+            if " " in cut:
+                cut = cut.rsplit(" ", 1)[0]
+            short_name = cut.strip() or short_name[:12].strip()
 
     manifest = {
         "id": "./",
         "name": name,
         "short_name": short_name,
-        "description": APP_DESCRIPTION,
+        "description": previous.get("description") or APP_DESCRIPTION,
         "start_url": "./" + start_url if not start_url.startswith(".") else start_url,
         "scope": "./",
-        "display": "standalone",
+        "display": previous.get("display") or "standalone",
         "display_override": ["standalone", "minimal-ui"],
-        "orientation": "portrait-primary",
-        "background_color": BACKGROUND_COLOR,
-        "theme_color": THEME_COLOR,
-        "lang": "en",
+        "orientation": previous.get("orientation") or "portrait-primary",
+        "background_color": previous.get("background_color") or BACKGROUND_COLOR,
+        "theme_color": previous.get("theme_color") or THEME_COLOR,
+        "lang": previous.get("lang") or "en",
         "dir": "auto",
         "prefer_related_applications": False,
         "icons": icons,
@@ -635,7 +710,14 @@ def create_service_worker(out_dir, urls, version):
     print("[OK] sw.js (%d files precached)" % len(unique))
 
 
-REGISTER_TEMPLATE = r"""/* Auto-generated by PWA builder - do not edit manually. */
+REGISTER_TEMPLATE = r"""/* Auto-generated by PWA builder - do not edit manually.
+   Safe by design:
+   - ONE service worker URL only. Registering "sw.js" and "sw.js?v=123" side by
+     side makes the browser treat every page load as a brand new version, which
+     installs, activates and reloads the page again: an endless reload loop.
+   - no reload on the very first install (there was no controller yet).
+   - reloads are throttled through sessionStorage, so a broken state can never
+     spin the page forever. */
 (function () {
   if (!('serviceWorker' in navigator)) return;
 
@@ -651,34 +733,61 @@ REGISTER_TEMPLATE = r"""/* Auto-generated by PWA builder - do not edit manually.
     base = new URL('./', location.href);
   }
 
-  var refreshing = false;
+  var RELOAD_KEY = 'pwa-register-last-reload';
+  var RELOAD_COOLDOWN_MS = 30000;
   var hadController = !!navigator.serviceWorker.controller;
+  var reloading = false;
+
+  function allowReload() {
+    try {
+      var last = Number(window.sessionStorage.getItem(RELOAD_KEY) || 0);
+      if (last && Date.now() - last < RELOAD_COOLDOWN_MS) return false;
+      window.sessionStorage.setItem(RELOAD_KEY, String(Date.now()));
+    } catch (error) {}
+    return true;
+  }
+
   navigator.serviceWorker.addEventListener('controllerchange', function () {
-    if (!hadController) { hadController = true; return; }
-    if (refreshing) return;
-    refreshing = true;
+    if (reloading || !hadController || !allowReload()) return;
+    reloading = true;
     window.location.reload();
   });
 
-  function register(version) {
-    var swUrl = new URL('sw.js', base).toString();
-    if (version) swUrl += '?v=' + encodeURIComponent(version);
-    navigator.serviceWorker.register(swUrl, { scope: base.pathname }).then(function (registration) {
-      if (registration.waiting) registration.waiting.postMessage({ type: 'SKIP_WAITING' });
-      var check = function () { registration.update().catch(function () {}); };
-      setInterval(check, 30 * 60 * 1000);
-      document.addEventListener('visibilitychange', function () {
-        if (document.visibilityState === 'visible') check();
+  function activateWhenReady(registration) {
+    if (registration.waiting && navigator.serviceWorker.controller) {
+      registration.waiting.postMessage({ type: 'SKIP_WAITING' });
+      return;
+    }
+    registration.addEventListener('updatefound', function () {
+      var incoming = registration.installing;
+      if (!incoming) return;
+      incoming.addEventListener('statechange', function () {
+        if (incoming.state === 'installed' && navigator.serviceWorker.controller) {
+          incoming.postMessage({ type: 'SKIP_WAITING' });
+        }
       });
-    }).catch(function (error) {
-      console.warn('[PWA] Service worker registration failed:', error);
     });
   }
 
-  fetch(new URL('version.json?t=' + Date.now(), base).toString(), { cache: 'no-store' })
-    .then(function (response) { return response.json(); })
-    .then(function (data) { register(data && data.version); })
-    .catch(function () { register(null); });
+  var swUrl = new URL('sw.js', base).toString();
+
+  function register() {
+    navigator.serviceWorker.register(swUrl, { scope: base.pathname, updateViaCache: 'none' })
+      .then(function (registration) {
+        activateWhenReady(registration);
+        var check = function () { registration.update().catch(function () {}); };
+        check();
+        setInterval(check, 30 * 60 * 1000);
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'visible') check();
+        });
+      })
+      .catch(function (error) {
+        console.warn('[PWA] Service worker registration failed:', error);
+      });
+  }
+
+  register();
 })();
 """
 
@@ -740,7 +849,7 @@ def update_html_files(out_dir, html_files, version):
             updated = content
 
             # Drop old inline service-worker code and old register tags.
-            updated = INLINE_SW_RE.sub("", updated)
+            updated = strip_inline_sw_registration(updated)
 
             register_tag = '<script src="%s" defer></script>' % _rel_url(
                 register_path, html_path)
