@@ -1,0 +1,10 @@
+# Files the installed app never needs. Keeping them out of the offline cache
+# saves several MB on every install.
+package.json
+package-lock.json
+capacitor.config.json
+build-tools/*
+assets/*
+scripts/*
+electron/*
+*.pdf

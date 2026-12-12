@@ -623,6 +623,16 @@ def create_manifest(out_dir, html_files, icons):
         "prefer_related_applications": False,
         "icons": icons,
     }
+
+    # A rebuild must not reset hand-curated extras (shortcuts, categories,
+    # screenshots, ...) or the text direction an RTL app really needs.
+    for key, value in previous.items():
+        manifest.setdefault(key, value)
+    if previous.get("dir"):
+        manifest["dir"] = previous["dir"]
+    if previous.get("display_override"):
+        manifest["display_override"] = previous["display_override"]
+
     with open(os.path.join(out_dir, "manifest.json"), "w", encoding="utf-8") as handle:
         json.dump(manifest, handle, indent=2, ensure_ascii=False)
     print("[OK] manifest.json -> start_url: %s" % manifest["start_url"])

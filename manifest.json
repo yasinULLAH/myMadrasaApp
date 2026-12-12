@@ -16,57 +16,7 @@
   "theme_color": "#1a6b3c",
   "lang": "ur",
   "dir": "rtl",
-  "categories": [
-    "education",
-    "productivity"
-  ],
   "prefer_related_applications": false,
-  "shortcuts": [
-    {
-      "name": "ڈیش بورڈ",
-      "short_name": "ڈیش بورڈ",
-      "url": "./index.html#dashboard",
-      "icons": [
-        {
-          "src": "icon-96.png",
-          "sizes": "96x96"
-        }
-      ]
-    },
-    {
-      "name": "طلبا",
-      "short_name": "طلبا",
-      "url": "./index.html#students",
-      "icons": [
-        {
-          "src": "icon-96.png",
-          "sizes": "96x96"
-        }
-      ]
-    },
-    {
-      "name": "فیس وصولی",
-      "short_name": "فیس",
-      "url": "./index.html#feecollection",
-      "icons": [
-        {
-          "src": "icon-96.png",
-          "sizes": "96x96"
-        }
-      ]
-    },
-    {
-      "name": "حاضری",
-      "short_name": "حاضری",
-      "url": "./index.html#attendance",
-      "icons": [
-        {
-          "src": "icon-96.png",
-          "sizes": "96x96"
-        }
-      ]
-    }
-  ],
   "icons": [
     {
       "src": "icon-72.png",
@@ -127,6 +77,56 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "shortcuts": [
+    {
+      "name": "ڈیش بورڈ",
+      "short_name": "ڈیش بورڈ",
+      "url": "./index.html#dashboard",
+      "icons": [
+        {
+          "src": "icon-96.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "طلبا",
+      "short_name": "طلبا",
+      "url": "./index.html#students",
+      "icons": [
+        {
+          "src": "icon-96.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "فیس وصولی",
+      "short_name": "فیس",
+      "url": "./index.html#feecollection",
+      "icons": [
+        {
+          "src": "icon-96.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "حاضری",
+      "short_name": "حاضری",
+      "url": "./index.html#attendance",
+      "icons": [
+        {
+          "src": "icon-96.png",
+          "sizes": "96x96"
+        }
+      ]
     }
   ]
 }
