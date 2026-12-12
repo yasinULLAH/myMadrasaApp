@@ -307,7 +307,7 @@ jobs:
             "release-assets/MadrasaManagement-Portable.exe" \
             "release-assets/SHA256SUMS.txt" \
             "release-assets/version.json" \
-            --title "v${VERSION} â€” Madrasa Management System" \
+            --title "v${VERSION} - Madrasa Management System" \
             --notes-file RELEASE_NOTES.md \
             --target "$GITHUB_SHA" \
             --latest
