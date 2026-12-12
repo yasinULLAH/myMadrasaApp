@@ -1,5 +1,5 @@
 # ============================
-# 🔐 SECURITY - Never push these
+# SECURITY - never push these
 # ============================
 
 # Google OAuth client secret files
@@ -25,8 +25,22 @@ desktop.ini
 .vscode/
 .idea/
 
-# Node modules (if any)
+# Node modules / build tooling
 node_modules/
+dist/
+release/
+release-assets/
+android/
+.gradle/
+.capacitor/
+*.log
+
+# Local build outputs (built by GitHub Actions instead)
+*.apk
+*.aab
+*.exe
+*.dmg
+*.AppImage
 
 # PWA build tool
 *.pyw

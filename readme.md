@@ -1,8 +1,26 @@
 # 🕌 Madrasa Management System | مدرسہ مینجمنٹ سسٹم
 
-![Version](https://img.shields.io/badge/version-1.0-blue.svg)
+![Version](https://img.shields.io/github/v/release/yasinULLAH/myMadrasaApp?label=version&color=blue)
 ![License](https://img.shields.io/badge/license-Proprietary-green.svg)
 ![Platform](https://img.shields.io/badge/platform-Web%20%7C%20Android-orange.svg)
+
+[![Build & Release](https://github.com/yasinULLAH/myMadrasaApp/actions/workflows/build-release.yml/badge.svg)](https://github.com/yasinULLAH/myMadrasaApp/actions/workflows/build-release.yml)
+[![Latest release](https://img.shields.io/github/v/release/yasinULLAH/myMadrasaApp?label=latest&sort=semver)](https://github.com/yasinULLAH/myMadrasaApp/releases/latest)
+[![Android APK](https://img.shields.io/badge/Download-Android%20APK-3ddc84?logo=android&logoColor=white)](https://github.com/yasinULLAH/myMadrasaApp/releases/latest/download/MadrasaManagement.apk)
+[![Windows EXE](https://img.shields.io/badge/Download-Windows%20EXE-0078d6?logo=windows&logoColor=white)](https://github.com/yasinULLAH/myMadrasaApp/releases/latest/download/MadrasaManagement-Portable.exe)
+
+## 📥 Download & Install | ڈاؤن لوڈ اور انسٹال
+
+| Platform | Direct download | Requirements |
+|---|---|---|
+| 🤖 **Android APK** | **[⬇ MadrasaManagement.apk](https://github.com/yasinULLAH/myMadrasaApp/releases/latest/download/MadrasaManagement.apk)** | Android 7.0+ · fullscreen · fully offline |
+| 🖥️ **Windows Portable EXE** | **[⬇ MadrasaManagement-Portable.exe](https://github.com/yasinULLAH/myMadrasaApp/releases/latest/download/MadrasaManagement-Portable.exe)** | Windows 10/11 (64-bit) · no install needed |
+| 📦 All versions / checksums | [GitHub Releases](https://github.com/yasinULLAH/myMadrasaApp/releases) | versioned files + SHA256 |
+
+> ✅ Both builds are produced automatically by **GitHub Actions on every commit** and work **100% offline**.
+> Data stays on the device: the EXE keeps it in a `MadrasaData` folder next to the executable.
+> Full guide: **[DOWNLOAD.md](DOWNLOAD.md)** · Build pipeline: **[BUILD.md](BUILD.md)**
+
 
 > **A Complete Digital Solution for Islamic Schools & Madrasas**  
 > **اسلامی مدارس اور اسکولوں کے لیے مکمل ڈیجیٹل حل**
@@ -62,9 +80,18 @@
 
 ### 📱 Android APK Download (اینڈرائیڈ ایپ)
 ```
-👉 Download from GitHub Repository Releases Section
+👉 Android APK: https://github.com/yasinULLAH/myMadrasaApp/releases/latest/download/MadrasaManagement.apk
+👉 Windows EXE: https://github.com/yasinULLAH/myMadrasaApp/releases/latest/download/MadrasaManagement-Portable.exe
+👉 All releases: https://github.com/yasinULLAH/myMadrasaApp/releases
 👉 گیٹ ہب ریپوزیٹری کے "Releases" سیکشن سے ڈاؤن لوڈ کریں
 ```
+
+### 🖥️ Windows Portable EXE Download (ونڈوز پورٹیبل ایپ)
+```
+👉 https://github.com/yasinULLAH/myMadrasaApp/releases/latest/download/MadrasaManagement-Portable.exe
+👉 Versioned files: https://github.com/yasinULLAH/myMadrasaApp/releases
+```
+> 🖥️ Run the EXE directly (no installation). Press **F11** for fullscreen. Data is saved in a `MadrasaData` folder beside the EXE.
 
 > 💡 **Note**: The app works offline after initial load. All data is stored locally in your browser/device. For multi-device sync, use the Google Drive backup feature.
 > 

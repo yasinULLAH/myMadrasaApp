@@ -1,4 +1,8 @@
 # 📘 کلائنٹ گائیڈ: مدرسہ مینجمنٹ سسٹم  
+
+> 📥 **Download the app:** [Android APK](https://github.com/yasinULLAH/myMadrasaApp/releases/latest/download/MadrasaManagement.apk) · [Windows Portable EXE](https://github.com/yasinULLAH/myMadrasaApp/releases/latest/download/MadrasaManagement-Portable.exe) · [All releases](https://github.com/yasinULLAH/myMadrasaApp/releases)  
+> Built automatically on every commit with GitHub Actions. Both builds work fully offline.
+
 ## (صرف صارفین کے لیے – آسان اردو میں)
 
 > **تیار کردہ:** یاسین اللہ – بنوں سافٹ ویئر سلوشنز  

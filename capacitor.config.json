@@ -1,0 +1,11 @@
+{
+  "appId": "com.bannusoftware.madrasa",
+  "appName": "Madrasa Management",
+  "webDir": "dist/www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false,
+    "backgroundColor": "#f4f7f5"
+  }
+}

@@ -1,4 +1,8 @@
 # 🕌 Madrasa Management System - Comprehensive Feature Report
+
+> 📥 **Download the app:** [Android APK](https://github.com/yasinULLAH/myMadrasaApp/releases/latest/download/MadrasaManagement.apk) · [Windows Portable EXE](https://github.com/yasinULLAH/myMadrasaApp/releases/latest/download/MadrasaManagement-Portable.exe) · [All releases](https://github.com/yasinULLAH/myMadrasaApp/releases)  
+> Built automatically on every commit with GitHub Actions. Both builds work fully offline.
+
 ### *Bannu Software Solutions | یاسین اللہ*
 
 | 📋 Module & Features | ✨ Key Capabilities | 🔐 Security & Access |

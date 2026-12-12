@@ -1,5 +1,9 @@
 # کلائنٹ گائیڈ بک | مدرسہ مینجمنٹ ایپ
 
+> 📥 **Download the app:** [Android APK](https://github.com/yasinULLAH/myMadrasaApp/releases/latest/download/MadrasaManagement.apk) · [Windows Portable EXE](https://github.com/yasinULLAH/myMadrasaApp/releases/latest/download/MadrasaManagement-Portable.exe) · [All releases](https://github.com/yasinULLAH/myMadrasaApp/releases)  
+> Built automatically on every commit with GitHub Actions. Both builds work fully offline.
+
+
 ## 🕌 بسم اللہ الرحمٰن الرحیم
 
 > پیارے کلائنٹ صاحب! یہ گائیڈ آپ کے لیے بہت سادہ الفاظ میں لکھی گئی ہے تاکہ آپ آسانی سے سمجھ سکیں کہ یہ ایپ کیا ہے، اسے کیسے استعمال کریں، اور آپ کے مدرسے کے لیے یہ کیسے فائدہ مند ہے۔

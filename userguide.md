@@ -7,6 +7,18 @@
 
 ---
 
+## 📥 Download & Install (ڈاؤن لوڈ اور انسٹال)
+
+| Platform | Direct download |
+|---|---|
+| 🤖 Android APK | **[MadrasaManagement.apk](https://github.com/yasinULLAH/myMadrasaApp/releases/latest/download/MadrasaManagement.apk)** |
+| 🖥️ Windows Portable EXE | **[MadrasaManagement-Portable.exe](https://github.com/yasinULLAH/myMadrasaApp/releases/latest/download/MadrasaManagement-Portable.exe)** |
+| 📦 All versions | [GitHub Releases](https://github.com/yasinULLAH/myMadrasaApp/releases) |
+
+> Both apps work fully offline. New versions are built automatically on every commit. Detailed instructions: [DOWNLOAD.md](DOWNLOAD.md).
+
+---
+
 ## فہرست
 
 1. [ایپ کا تعارف (App Overview)](#1-app-overview)

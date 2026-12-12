@@ -1,5 +1,9 @@
 # 🕌 Madrasa Management System - Comprehensive Feature Report
 
+> 📥 **Download the app:** [Android APK](https://github.com/yasinULLAH/myMadrasaApp/releases/latest/download/MadrasaManagement.apk) · [Windows Portable EXE](https://github.com/yasinULLAH/myMadrasaApp/releases/latest/download/MadrasaManagement-Portable.exe) · [All releases](https://github.com/yasinULLAH/myMadrasaApp/releases)  
+> Built automatically on every commit with GitHub Actions. Both builds work fully offline.
+
+
 | 📋 Module & Features | ✨ Key Capabilities | 🔐 Security & Access |
 |---------------------|-------------------|-------------------|
 | **🏠 Dashboard & Analytics**<br>✅ Role‑specific dashboards (Admin/Teacher/Accountant/Librarian)<br>✅ Live statistics cards (Students, Teachers, Classes, Daily Income/Expenses)<br>✅ Interactive charts (Class‑wise students, Attendance trends, Finance, Fee status, Exam averages, Salary distribution)<br>✅ Recent transactions (Fees & Expenses)<br>✅ Profit/Loss calculator with custom date range<br>✅ New admissions counter | 📊 Visual insights using Chart.js (bar, line, doughnut)<br>⚡ Real‑time data aggregation<br>📱 Mobile‑friendly responsive cards<br>🔄 Auto‑refresh on page load | 🔐 Role‑based data filtering (teacher sees own classes)<br>👁️ Read‑only for non‑admin users<br>📝 Audit log of dashboard access (via global audit log) |

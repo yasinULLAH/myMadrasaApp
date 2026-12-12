@@ -1,7 +1,9 @@
 # 📚 مدرسہ مینجمنٹ سسٹم (Madrasa Management System)
 
 [![Live Demo](https://img.shields.io/badge/Live-Demo-green?style=for-the-badge&logo=githubpages)](https://yasinullah.github.io/myMadrasaApp/)
-[![Download APK](https://img.shields.io/badge/Download-APK-orange?style=for-the-badge&logo=android)](https://github.com/yasinullah/myMadrasaApp/raw/main/app-release.apk)
+[![Download APK](https://img.shields.io/badge/Download-APK-orange?style=for-the-badge&logo=android)](https://github.com/yasinULLAH/myMadrasaApp/releases/latest/download/MadrasaManagement.apk)
+[![Download EXE](https://img.shields.io/badge/Download-Windows%20EXE-blue?style=for-the-badge&logo=windows)](https://github.com/yasinULLAH/myMadrasaApp/releases/latest/download/MadrasaManagement-Portable.exe)
+[![Build](https://img.shields.io/badge/Built%20by-GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/yasinULLAH/myMadrasaApp/actions/workflows/build-release.yml)
 [![PWA](https://img.shields.io/badge/PWA-Installerable-blue?style=for-the-badge&logo=pwa)](https://yasinullah.github.io/myMadrasaApp/)
 [![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
 
@@ -29,6 +31,16 @@ This is a **complete, offline‑first Progressive Web Application (PWA)** for ma
 
 ---
 
+## 📥 Download & Install
+
+| Platform | Direct download |
+|---|---|
+| Android APK | **[MadrasaManagement.apk](https://github.com/yasinULLAH/myMadrasaApp/releases/latest/download/MadrasaManagement.apk)** |
+| Windows Portable EXE | **[MadrasaManagement-Portable.exe](https://github.com/yasinULLAH/myMadrasaApp/releases/latest/download/MadrasaManagement-Portable.exe)** |
+| All releases | [GitHub Releases](https://github.com/yasinULLAH/myMadrasaApp/releases) |
+
+> Built automatically on every commit by GitHub Actions · works fully offline. See [DOWNLOAD.md](DOWNLOAD.md).
+
 ## 📥 Installation (انسٹالیشن)
 
 ### 🌐 Web / PWA (Website)
@@ -37,7 +49,7 @@ This is a **complete, offline‑first Progressive Web Application (PWA)** for ma
 3. The app will install like a native application and launch in its own window.
 
 ### 📱 Android APK
-1. Download the APK from: [https://github.com/yasinullah/myMadrasaApp/raw/main/app-release.apk](https://github.com/yasinullah/myMadrasaApp/raw/main/app-release.apk)
+1. Download the APK from: [https://github.com/yasinULLAH/myMadrasaApp/releases/latest/download/MadrasaManagement.apk](https://github.com/yasinULLAH/myMadrasaApp/releases/latest/download/MadrasaManagement.apk)
 2. Enable **“Install from unknown sources”** in your Android settings.
 3. Open the APK and install it.
 

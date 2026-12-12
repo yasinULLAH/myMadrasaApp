@@ -1,21 +1,72 @@
 {
   "id": "./",
-  "name": "مدرسہ مینجمنٹ سسٹم | Bannu Software Solutions",
-  "short_name": "مدرسہ مینجمنٹ سسٹم | Bannu Software Solutions",
-  "description": "A description of the web application.",
+  "name": "مدرسہ مینجمنٹ سسٹم | Madrasa Management System",
+  "short_name": "مدرسہ سسٹم",
+  "description": "Offline-first Madrasa Management System for students, fees, Hifz, attendance, exams, payroll, hostel, library and reports. Urdu RTL interface, installable on Android and Windows.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "display_override": [
+    "fullscreen",
     "standalone",
     "minimal-ui"
   ],
-  "orientation": "portrait-primary",
-  "background_color": "#ffffff",
-  "theme_color": "#007bff",
-  "lang": "en",
-  "dir": "auto",
+  "orientation": "any",
+  "background_color": "#f4f7f5",
+  "theme_color": "#1a6b3c",
+  "lang": "ur",
+  "dir": "rtl",
+  "categories": [
+    "education",
+    "productivity"
+  ],
   "prefer_related_applications": false,
+  "shortcuts": [
+    {
+      "name": "ڈیش بورڈ",
+      "short_name": "ڈیش بورڈ",
+      "url": "./index.html#dashboard",
+      "icons": [
+        {
+          "src": "icon-96.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "طلبا",
+      "short_name": "طلبا",
+      "url": "./index.html#students",
+      "icons": [
+        {
+          "src": "icon-96.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "فیس وصولی",
+      "short_name": "فیس",
+      "url": "./index.html#feecollection",
+      "icons": [
+        {
+          "src": "icon-96.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "حاضری",
+      "short_name": "حاضری",
+      "url": "./index.html#attendance",
+      "icons": [
+        {
+          "src": "icon-96.png",
+          "sizes": "96x96"
+        }
+      ]
+    }
+  ],
   "icons": [
     {
       "src": "icon-72.png",

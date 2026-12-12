@@ -1,0 +1,312 @@
+name: Build & Release (APK + Portable EXE)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: madrasa-build-release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  NODE_VERSION: '20'
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # Work out the next semantic version from the latest git tag.
+  # feat: -> minor, fix:/other -> patch, BREAKING CHANGE -> major.
+  # ---------------------------------------------------------------------------
+  version:
+    name: Calculate version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      version_code: ${{ steps.version.outputs.version_code }}
+      previous: ${{ steps.version.outputs.previous }}
+    steps:
+      - name: Checkout full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Calculate next version
+        id: version
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --tags --force --quiet
+
+          PREVIOUS="$(git tag -l 'v*' --sort=-v:refname | head -n 1 || true)"
+          if [ -z "$PREVIOUS" ]; then
+            MAJOR=1; MINOR=0; PATCH=0
+          else
+            BASE="${PREVIOUS#v}"
+            IFS='.' read -r MAJOR MINOR PATCH <<< "$BASE"
+            MAJOR=${MAJOR:-0}; MINOR=${MINOR:-0}; PATCH=${PATCH:-0}
+
+            LOG="$(git log "${PREVIOUS}..HEAD" --pretty=%B || true)"
+            if echo "$LOG" | grep -qE 'BREAKING[ -]CHANGE:' || echo "$LOG" | grep -qE '^[a-zA-Z]+(\([^)]*\))?!:'; then
+              MAJOR=$((MAJOR + 1)); MINOR=0; PATCH=0
+            elif echo "$LOG" | grep -qiE '^feat(\([^)]*\))?:'; then
+              MINOR=$((MINOR + 1)); PATCH=0
+            else
+              PATCH=$((PATCH + 1))
+            fi
+          fi
+
+          VERSION="${MAJOR}.${MINOR}.${PATCH}"
+          VERSION_CODE=$((MAJOR * 10000 + MINOR * 100 + PATCH))
+
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "version_code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
+          echo "previous=$PREVIOUS" >> "$GITHUB_OUTPUT"
+          echo "Next release: v$VERSION (code $VERSION_CODE), previous: ${PREVIOUS:-none}"
+
+  # ---------------------------------------------------------------------------
+  # Android APK (Capacitor + Gradle, signed, fully offline web assets)
+  # ---------------------------------------------------------------------------
+  build-apk:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    needs: version
+    timeout-minutes: 45
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      APP_VERSION: ${{ needs.version.outputs.version }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD || 'MadrasaBSS2026!' }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS || 'madrasa' }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD || 'MadrasaBSS2026!' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android platform 34
+        shell: bash
+        run: |
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" > /dev/null
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Set build version
+        run: npm version "${{ needs.version.outputs.version }}" --no-git-tag-version --allow-same-version
+
+      - name: Vendor all CDN assets (offline build)
+        run: npm run prepare:web
+
+      - name: Generate Android project
+        run: npx cap add android
+
+      - name: Generate branded launcher icon and splash
+        run: >
+          npx @capacitor/assets generate --android
+          --iconBackgroundColor '#0f4a28'
+          --iconBackgroundColorDark '#0f4a28'
+          --splashBackgroundColor '#0f4a28'
+          --splashBackgroundColorDark '#0f4a28'
+          --logoSplashScale 0.28
+
+      - name: Use signing key from secrets (optional)
+        shell: bash
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 --decode > build-tools/madrasa-release.jks
+            echo "Using ANDROID_KEYSTORE_BASE64 secret for signing."
+          else
+            echo "Using the signing key bundled in the repository."
+          fi
+
+      - name: Patch fullscreen, label, version and signing
+        run: node scripts/patch-android.mjs
+
+      - name: Build release APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace
+
+      - name: Collect artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="android/app/build/outputs/apk/release/app-release.apk"
+          test -f "$APK"
+          mkdir -p release-assets
+          cp "$APK" "release-assets/MadrasaManagement-${{ needs.version.outputs.version }}.apk"
+          cp "$APK" "release-assets/MadrasaManagement.apk"
+          ls -lh release-assets
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: release-assets/*
+          if-no-files-found: error
+          retention-days: 7
+
+  # ---------------------------------------------------------------------------
+  # Windows portable EXE (Electron + electron-builder)
+  # ---------------------------------------------------------------------------
+  build-exe:
+    name: Build Portable EXE
+    runs-on: windows-latest
+    needs: version
+    timeout-minutes: 45
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      APP_VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Set build version
+        run: npm version "${{ needs.version.outputs.version }}" --no-git-tag-version --allow-same-version
+
+      - name: Vendor all CDN assets (offline build)
+        run: npm run prepare:web
+
+      - name: Build portable Windows EXE
+        run: npx electron-builder --win portable --publish never
+
+      - name: Collect artifacts
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $source = Get-ChildItem -Path release -Filter '*-Portable.exe' | Select-Object -First 1
+          if (-not $source) { throw 'Portable exe was not produced.' }
+          New-Item -ItemType Directory -Force -Path release-assets | Out-Null
+          Copy-Item $source.FullName "release-assets/MadrasaManagement-${{ needs.version.outputs.version }}-Portable.exe"
+          Copy-Item $source.FullName "release-assets/MadrasaManagement-Portable.exe"
+          Get-ChildItem release-assets | Format-Table Name,Length
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: exe
+          path: release-assets/*
+          if-no-files-found: error
+          retention-days: 7
+
+  # ---------------------------------------------------------------------------
+  # Publish a GitHub Release with both downloads
+  # ---------------------------------------------------------------------------
+  release:
+    name: Publish GitHub Release
+    runs-on: ubuntu-latest
+    needs: [version, build-apk, build-exe]
+    if: ${{ needs.build-apk.result == 'success' && needs.build-exe.result == 'success' }}
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download APK
+        uses: actions/download-artifact@v4
+        with:
+          name: apk
+          path: release-assets
+
+      - name: Download EXE
+        uses: actions/download-artifact@v4
+        with:
+          name: exe
+          path: release-assets
+
+      - name: Verify artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f release-assets/MadrasaManagement.apk
+          test -f release-assets/MadrasaManagement-Portable.exe
+          ls -lh release-assets
+
+      - name: Create checksums and version manifest
+        shell: bash
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
+          VERSION_CODE: ${{ needs.version.outputs.version_code }}
+        run: |
+          set -euo pipefail
+          cd release-assets
+          sha256sum *.apk *.exe > SHA256SUMS.txt
+          cd ..
+          node - <<'NODE'
+          const fs = require('fs');
+          const repo = process.env.GITHUB_REPOSITORY;
+          const base = `https://github.com/${repo}/releases/latest/download`;
+          const manifest = {
+            version: process.env.VERSION,
+            versionCode: Number(process.env.VERSION_CODE),
+            commit: process.env.GITHUB_SHA,
+            builtAt: new Date().toISOString(),
+            minimum: { android: '7.0', windows: '10 (x64)' },
+            downloads: {
+              apk: `${base}/MadrasaManagement.apk`,
+              exe: `${base}/MadrasaManagement-Portable.exe`,
+              sha256: `${base}/SHA256SUMS.txt`
+            }
+          };
+          fs.writeFileSync('release-assets/version.json', JSON.stringify(manifest, null, 2) + '\n');
+          NODE
+          cat release-assets/version.json
+
+      - name: Generate release notes
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
+          PREV_TAG: ${{ needs.version.outputs.previous }}
+        run: node scripts/release-notes.mjs > RELEASE_NOTES.md
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.version.outputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="v${VERSION}"
+          gh release create "$TAG" \
+            "release-assets/MadrasaManagement-${VERSION}.apk" \
+            "release-assets/MadrasaManagement.apk" \
+            "release-assets/MadrasaManagement-${VERSION}-Portable.exe" \
+            "release-assets/MadrasaManagement-Portable.exe" \
+            "release-assets/SHA256SUMS.txt" \
+            "release-assets/version.json" \
+            --title "v${VERSION} — Madrasa Management System" \
+            --notes-file RELEASE_NOTES.md \
+            --target "$GITHUB_SHA" \
+            --latest
+          echo "Release published: https://github.com/${GITHUB_REPOSITORY}/releases/tag/${TAG}"

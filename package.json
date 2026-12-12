@@ -1,0 +1,72 @@
+{
+  "name": "madrasa-management-system",
+  "version": "1.0.0",
+  "description": "Offline-first Madrasa Management System (Urdu RTL) packaged as an Android APK and a portable Windows EXE.",
+  "private": true,
+  "main": "electron/main.cjs",
+  "author": {
+    "name": "Yasin Ullah",
+    "email": "yasinullah@users.noreply.github.com",
+    "url": "https://www.yasinbss.com"
+  },
+  "license": "UNLICENSED",
+  "homepage": "https://yasinullah.github.io/myMadrasaApp/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yasinULLAH/myMadrasaApp.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "prepare:web": "node scripts/prepare-web.mjs",
+    "cap:sync": "npm run prepare:web && npx cap sync android",
+    "build:apk": "npm run prepare:web && npx cap add android && node scripts/patch-android.mjs",
+    "build:exe": "npm run prepare:web && electron-builder --win portable --publish never"
+  },
+  "dependencies": {
+    "@capacitor/core": "6.2.4"
+  },
+  "devDependencies": {
+    "@capacitor/android": "6.2.4",
+    "@capacitor/assets": "3.0.5",
+    "@capacitor/cli": "6.2.4",
+    "electron": "31.7.7",
+    "electron-builder": "24.13.3"
+  },
+  "build": {
+    "appId": "com.bannusoftware.madrasa",
+    "productName": "Madrasa Management",
+    "copyright": "Copyright © 2026 Yasin Ullah - Bannu Software Solutions",
+    "asar": true,
+    "compression": "maximum",
+    "npmRebuild": false,
+    "removePackageScripts": true,
+    "directories": {
+      "output": "release",
+      "buildResources": "build-tools"
+    },
+    "files": [
+      "electron/**/*",
+      "dist/www/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build-tools/app-icon.png",
+      "artifactName": "MadrasaManagement-${version}-Portable.${ext}",
+      "publisherName": "Bannu Software Solutions"
+    },
+    "portable": {
+      "artifactName": "MadrasaManagement-${version}-Portable.${ext}",
+      "requestExecutionLevel": "user"
+    }
+  }
+}

@@ -1,2 +1,18 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Never let Git touch binary app assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.jks binary
+*.keystore binary
+*.apk binary
+*.exe binary
+*.zip binary
+
+# Keep workflow and shell scripts LF on every platform
+*.yml text eol=lf
+*.yaml text eol=lf
+*.sh text eol=lf
