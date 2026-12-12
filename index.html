@@ -3237,6 +3237,729 @@ html[data-theme="dark"] body {
     margin-top: .75rem;
 }
 </style>
+<style id="richViewDialogStyles">
+/* === PREMIUM VIEW DIALOGS & OFFICIAL DOCUMENT CARDS === */
+.modal-backdrop.show {
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    background-color: rgba(11, 31, 20, 0.56);
+}
+.modal-content {
+    border-radius: 1rem !important;
+    border: 1px solid rgba(26, 107, 60, 0.14) !important;
+    box-shadow: 0 26px 65px rgba(10, 35, 22, 0.24), 0 4px 16px rgba(10, 35, 22, 0.08) !important;
+    overflow: hidden;
+}
+.modal-view-rich .modal-header {
+    background: linear-gradient(135deg, #0d4425 0%, #166237 55%, #1d7a45 100%) !important;
+    color: #fff !important;
+    border-bottom: 3px solid var(--gold, #c9a227) !important;
+    padding: 1rem 1.4rem !important;
+    position: relative;
+}
+.modal-view-rich .modal-header .modal-title {
+    color: #fff !important;
+    font-size: 1.08rem !important;
+    font-weight: 700 !important;
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+}
+.modal-view-rich .modal-header .modal-title i {
+    color: #f4d36e !important;
+    background: rgba(255, 255, 255, 0.14);
+    width: 34px;
+    height: 34px;
+    border-radius: .6rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .95rem;
+}
+.modal-view-rich .modal-header .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+    opacity: .85;
+}
+.modal-view-rich .modal-header .btn-close:hover {
+    opacity: 1;
+}
+.modal-view-rich .modal-body {
+    background: #f4f8f5;
+    padding: 1.35rem 1.5rem !important;
+}
+.modal-view-rich .modal-footer {
+    background: #ffffff;
+    border-top: 1px solid #ddebe2;
+    padding: .85rem 1.4rem !important;
+}
+
+/* Profile Hero Banner */
+.vd-hero {
+    background: linear-gradient(135deg, #0e4727 0%, #19683b 62%, #237f4b 100%);
+    color: #fff;
+    border-radius: .95rem;
+    padding: 1.35rem 1.5rem;
+    margin-bottom: 1.15rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(15, 76, 41, 0.22);
+    border-bottom: 3px solid var(--gold, #c9a227);
+}
+.vd-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+    background-size: 18px 18px;
+    pointer-events: none;
+}
+.vd-hero-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.15rem;
+    flex-wrap: wrap;
+}
+.vd-hero-main {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    flex: 1 1 320px;
+}
+.vd-avatar {
+    width: 82px;
+    height: 82px;
+    border-radius: 1rem;
+    border: 3px solid rgba(244, 211, 110, 0.85);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    object-fit: cover;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.14);
+}
+.vd-avatar-placeholder {
+    width: 82px;
+    height: 82px;
+    border-radius: 1rem;
+    border: 3px solid rgba(244, 211, 110, 0.85);
+    background: linear-gradient(135deg, rgba(255,255,255,0.22), rgba(201,162,39,0.28));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+.vd-hero-name {
+    font-size: 1.45rem;
+    font-weight: 700;
+    margin: 0 0 .25rem 0;
+    color: #fff;
+    line-height: 1.3;
+}
+.vd-hero-sub {
+    font-size: .92rem;
+    color: rgba(255, 255, 255, 0.86);
+    margin-bottom: .55rem;
+}
+.vd-hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem;
+}
+.vd-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .24rem .68rem;
+    border-radius: 999px;
+    font-size: .78rem;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(4px);
+}
+.vd-chip-gold {
+    background: rgba(244, 211, 110, 0.24);
+    color: #fff6d6;
+    border-color: rgba(244, 211, 110, 0.55);
+}
+.vd-chip-green {
+    background: rgba(52, 211, 153, 0.24);
+    color: #d1fae5;
+    border-color: rgba(52, 211, 153, 0.5);
+}
+.vd-chip-red {
+    background: rgba(248, 113, 113, 0.28);
+    color: #fee2e2;
+    border-color: rgba(248, 113, 113, 0.55);
+}
+.vd-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    align-items: center;
+}
+.vd-action-btn {
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    padding: .45rem .88rem;
+    border-radius: .65rem;
+    font-size: .84rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    cursor: pointer;
+    transition: all .18s ease;
+    text-decoration: none;
+}
+.vd-action-btn:hover {
+    background: #fff;
+    color: #0e4727;
+    transform: translateY(-1px);
+}
+.vd-action-btn.vd-btn-wa {
+    background: #25d366;
+    border-color: #25d366;
+    color: #fff;
+}
+.vd-action-btn.vd-btn-wa:hover {
+    background: #1ebe5b;
+    color: #fff;
+}
+
+/* 4-Card KPI Strip */
+.vd-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .85rem;
+    margin-bottom: 1.15rem;
+}
+@media (max-width: 991.98px) {
+    .vd-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+    .vd-kpi-grid { grid-template-columns: 1fr; }
+}
+.vd-kpi {
+    background: #fff;
+    border: 1px solid #dcebe2;
+    border-radius: .85rem;
+    padding: .9rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    box-shadow: 0 3px 10px rgba(15, 76, 41, 0.05);
+    transition: transform .16s ease, box-shadow .16s ease;
+}
+.vd-kpi:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(15, 76, 41, 0.09);
+}
+.vd-kpi-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: .75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+.vd-kpi-icon.emerald { background: #e6f5ec; color: #166534; }
+.vd-kpi-icon.gold { background: #fef6df; color: #a16207; }
+.vd-kpi-icon.blue { background: #e8f1fe; color: #1d4ed8; }
+.vd-kpi-icon.rose { background: #feeceb; color: #b91c1c; }
+.vd-kpi-label {
+    font-size: .76rem;
+    color: #64748b;
+    margin-bottom: .1rem;
+}
+.vd-kpi-val {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: #0f291c;
+    line-height: 1.25;
+}
+.vd-kpi-sub {
+    font-size: .72rem;
+    color: #6b7f73;
+}
+
+/* Interactive Tabs inside View Dialog */
+.vd-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem;
+    margin-bottom: 1rem;
+    background: #fff;
+    padding: .45rem;
+    border-radius: .8rem;
+    border: 1px solid #dcebe2;
+}
+.vd-tab-btn {
+    border: none;
+    background: transparent;
+    color: #466153;
+    padding: .48rem .95rem;
+    border-radius: .6rem;
+    font-size: .85rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    cursor: pointer;
+    transition: all .15s ease;
+}
+.vd-tab-btn:hover {
+    background: #edf7f1;
+    color: #14532d;
+}
+.vd-tab-btn.active {
+    background: var(--green-primary, #1a6b3c);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(26, 107, 60, 0.24);
+}
+.vd-tab-count {
+    font-size: .72rem;
+    padding: .08rem .42rem;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.08);
+}
+.vd-tab-btn.active .vd-tab-count {
+    background: rgba(255, 255, 255, 0.22);
+    color: #fff;
+}
+.vd-tab-panel.vd-hidden {
+    display: none;
+}
+
+/* Rich Section Cards & Multi-column Info Grid */
+.vd-section-card {
+    background: #fff;
+    border: 1px solid #dcebe2;
+    border-radius: .9rem;
+    padding: 1.1rem 1.25rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 3px 12px rgba(15, 76, 41, 0.04);
+}
+.vd-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding-bottom: .65rem;
+    margin-bottom: .9rem;
+    border-bottom: 2px solid #e9f4ed;
+    flex-wrap: wrap;
+}
+.vd-section-title {
+    margin: 0;
+    font-size: .98rem;
+    font-weight: 700;
+    color: var(--green-dark, #0f4c29);
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+.vd-section-title i {
+    width: 28px;
+    height: 28px;
+    border-radius: .5rem;
+    background: #e8f5ee;
+    color: var(--green-primary, #1a6b3c);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .82rem;
+}
+.vd-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .7rem;
+}
+@media (max-width: 991.98px) {
+    .vd-info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 575.98px) {
+    .vd-info-grid { grid-template-columns: 1fr; }
+}
+.vd-field {
+    background: #f8fbf9;
+    border: 1px solid #e6f0ea;
+    border-radius: .68rem;
+    padding: .62rem .85rem;
+    transition: border-color .15s ease;
+}
+.vd-field:hover {
+    border-color: #b7dcc5;
+}
+.vd-field.vd-span-2 {
+    grid-column: span 2;
+}
+@media (max-width: 575.98px) {
+    .vd-field.vd-span-2 { grid-column: span 1; }
+}
+.vd-field-label {
+    font-size: .74rem;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+    margin-bottom: .2rem;
+}
+.vd-field-label i {
+    color: var(--green-primary, #1a6b3c);
+    opacity: .75;
+    font-size: .72rem;
+}
+.vd-field-val {
+    font-size: .92rem;
+    font-weight: 600;
+    color: #132a1e;
+    word-break: break-word;
+}
+
+/* Visual Attendance Bar */
+.vd-att-bar-wrap {
+    background: #f8fbf9;
+    border: 1px solid #e4f0e8;
+    border-radius: .75rem;
+    padding: .85rem 1rem;
+}
+.vd-att-track {
+    height: 12px;
+    border-radius: 999px;
+    background: #e5ece8;
+    overflow: hidden;
+    display: flex;
+    margin: .6rem 0 .75rem;
+}
+.vd-att-seg-p { background: linear-gradient(90deg, #16a34a, #22c55e); height: 100%; }
+.vd-att-seg-l { background: linear-gradient(90deg, #d97706, #f59e0b); height: 100%; }
+.vd-att-seg-a { background: linear-gradient(90deg, #dc2626, #ef4444); height: 100%; }
+
+/* 30-Juz Visual Heatmap inside Hifz Report */
+.vd-juz-strip {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: .4rem;
+    margin-top: .65rem;
+}
+@media (max-width: 767.98px) {
+    .vd-juz-strip { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+.vd-juz-cell {
+    border-radius: .5rem;
+    padding: .38rem .25rem;
+    text-align: center;
+    font-size: .76rem;
+    font-weight: 700;
+    border: 1px solid #dce7e0;
+    background: #f4f7f5;
+    color: #64748b;
+}
+.vd-juz-cell.completed {
+    background: #166534;
+    color: #fff;
+    border-color: #14532d;
+}
+.vd-juz-cell.in_progress {
+    background: #fef3c7;
+    color: #92400e;
+    border-color: #f59e0b;
+}
+
+/* Upgraded Official Document Cards (Receipt / Salary Slip / Result Card) */
+.doc-voucher {
+    background: #fff;
+    border: 1px solid #cfe3d6;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(15, 76, 41, 0.09);
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 auto;
+    position: relative;
+}
+.doc-voucher-banner {
+    background: linear-gradient(135deg, #0d4425 0%, #1a6b3c 60%, #247e49 100%);
+    color: #fff;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 4px solid var(--gold, #c9a227);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+.doc-voucher-brand {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+}
+.doc-voucher-emblem {
+    width: 52px;
+    height: 52px;
+    border-radius: .85rem;
+    background: rgba(255, 255, 255, 0.14);
+    border: 2px solid rgba(244, 211, 110, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.45rem;
+    color: #f4d36e;
+    flex-shrink: 0;
+}
+.doc-voucher-brand h5 {
+    margin: 0;
+    color: #fff !important;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+.doc-voucher-brand p {
+    margin: .15rem 0 0;
+    font-size: .8rem;
+    color: rgba(255, 255, 255, 0.84);
+}
+.doc-voucher-tag {
+    text-align: left;
+}
+.doc-voucher-pill {
+    display: inline-block;
+    background: rgba(244, 211, 110, 0.22);
+    border: 1px solid rgba(244, 211, 110, 0.7);
+    color: #fff6d6;
+    padding: .3rem .85rem;
+    border-radius: 999px;
+    font-size: .88rem;
+    font-weight: 700;
+    margin-bottom: .3rem;
+}
+.doc-voucher-num {
+    font-size: .82rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 600;
+}
+.doc-voucher-body {
+    padding: 1.35rem 1.5rem;
+}
+.doc-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .9rem;
+    margin-bottom: 1.15rem;
+}
+@media (max-width: 640px) {
+    .doc-meta-grid { grid-template-columns: 1fr; }
+}
+.doc-meta-box {
+    background: #f7fbf8;
+    border: 1px solid #e1eee6;
+    border-radius: .75rem;
+    padding: .85rem 1rem;
+}
+.doc-meta-box-title {
+    font-size: .78rem;
+    font-weight: 700;
+    color: var(--green-primary, #1a6b3c);
+    margin-bottom: .5rem;
+    padding-bottom: .3rem;
+    border-bottom: 1px dashed #cde2d5;
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+}
+.doc-meta-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+    padding: .24rem 0;
+    font-size: .86rem;
+}
+.doc-meta-line span:first-child { color: #64748b; }
+.doc-meta-line span:last-child { font-weight: 600; color: #132a1e; }
+.doc-amount-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .75rem;
+    margin: 1rem 0;
+}
+@media (max-width: 640px) {
+    .doc-amount-strip { grid-template-columns: 1fr; }
+}
+.doc-amt-card {
+    border-radius: .75rem;
+    padding: .85rem 1rem;
+    text-align: center;
+    border: 1px solid #dcebe2;
+    background: #f8fbf9;
+}
+.doc-amt-card.highlight {
+    background: linear-gradient(135deg, #0f4c29, #1a6b3c);
+    color: #fff;
+    border-color: #0f4c29;
+    box-shadow: 0 6px 16px rgba(26, 107, 60, 0.22);
+}
+.doc-amt-card.highlight .doc-amt-lbl { color: rgba(255, 255, 255, 0.85); }
+.doc-amt-card.highlight .doc-amt-num { color: #fff; }
+.doc-amt-card.gold-hl {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    border-color: #f59e0b;
+}
+.doc-amt-card.red-hl {
+    background: #fef2f2;
+    border-color: #fca5a5;
+}
+.doc-amt-lbl {
+    font-size: .76rem;
+    color: #64748b;
+    margin-bottom: .2rem;
+}
+.doc-amt-num {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #0f291c;
+}
+.doc-stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .28rem .85rem;
+    border-radius: .5rem;
+    font-weight: 800;
+    font-size: .82rem;
+    letter-spacing: .3px;
+}
+.doc-stamp.paid {
+    background: #dcfce7;
+    color: #166534;
+    border: 1.5px solid #22c55e;
+}
+.doc-stamp.fail {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1.5px solid #ef4444;
+}
+.doc-stamp.pending {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1.5px solid #f59e0b;
+}
+.doc-sigs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+}
+.doc-sig-box {
+    text-align: center;
+    border-top: 1.5px dashed #9fb8a8;
+    padding-top: .45rem;
+    font-size: .8rem;
+    color: #556b5e;
+    font-weight: 600;
+}
+.doc-voucher-footer {
+    background: #f4f8f5;
+    border-top: 1px dashed #c8ddd0;
+    padding: .65rem 1rem;
+    text-align: center;
+    font-size: .74rem;
+    color: #5c7265;
+}
+.vd-mini-bar {
+    height: 7px;
+    border-radius: 999px;
+    background: #e5eee8;
+    overflow: hidden;
+    min-width: 70px;
+}
+.vd-mini-bar > div {
+    height: 100%;
+    border-radius: 999px;
+}
+
+/* Expense Receipt Viewer Split Layout */
+.vd-expense-split {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 1.15rem;
+    align-items: start;
+}
+@media (max-width: 767.98px) {
+    .vd-expense-split { grid-template-columns: 1fr; }
+}
+.vd-receipt-stage {
+    background: #121c17;
+    border-radius: .9rem;
+    padding: 1rem;
+    text-align: center;
+    border: 1px solid #2a3d33;
+}
+.vd-receipt-stage img {
+    max-width: 100%;
+    max-height: 58vh;
+    border-radius: .6rem;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+/* Dark Mode Parity for Rich View Dialogs */
+[data-theme="dark"] .modal-view-rich .modal-body { background: #121a16 !important; }
+[data-theme="dark"] .modal-view-rich .modal-footer { background: #17211c !important; border-color: #293830 !important; }
+[data-theme="dark"] .vd-kpi,
+[data-theme="dark"] .vd-tabs,
+[data-theme="dark"] .vd-section-card,
+[data-theme="dark"] .doc-voucher {
+    background: #1a2420 !important;
+    border-color: #2d3e36 !important;
+    color: #e6efe9 !important;
+}
+[data-theme="dark"] .vd-field,
+[data-theme="dark"] .vd-att-bar-wrap,
+[data-theme="dark"] .doc-meta-box,
+[data-theme="dark"] .doc-amt-card:not(.highlight),
+[data-theme="dark"] .doc-voucher-footer {
+    background: #141d19 !important;
+    border-color: #283830 !important;
+}
+[data-theme="dark"] .vd-kpi-val,
+[data-theme="dark"] .vd-field-val,
+[data-theme="dark"] .doc-meta-line span:last-child,
+[data-theme="dark"] .doc-amt-card:not(.highlight) .doc-amt-num {
+    color: #e8f3ec !important;
+}
+[data-theme="dark"] .vd-kpi-label,
+[data-theme="dark"] .vd-field-label,
+[data-theme="dark"] .doc-meta-line span:first-child,
+[data-theme="dark"] .vd-tab-btn {
+    color: #9cb5a6 !important;
+}
+[data-theme="dark"] .vd-tab-btn:hover { background: #223029 !important; color: #e6efe9 !important; }
+[data-theme="dark"] .vd-tab-btn.active { background: #1e7a46 !important; color: #fff !important; }
+[data-theme="dark"] .vd-section-head { border-color: #2a3b33 !important; }
+[data-theme="dark"] .vd-section-title { color: #b7e4c7 !important; }
+[data-theme="dark"] .vd-juz-cell:not(.completed):not(.in_progress) { background: #141d19; border-color: #2c3e35; color: #8da697; }
+
+/* Print Mode: Show all panels, hide interactive tabs & quick action buttons */
+@media print {
+    .vd-tabs, .vd-hero-actions { display: none !important; }
+    .vd-tab-panel.vd-hidden { display: block !important; }
+    .vd-hero, .doc-voucher-banner, .doc-amt-card.highlight {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+}
+
+</style>
 <link rel="manifest" href="./manifest.json">
 </head>
 <body>
@@ -5022,20 +5745,19 @@ html[data-theme="dark"] body {
                 کریں</button>
 </div>
 <div id="printArea"></div>
-<div class="modal fade" id="entityDetailModal" tabindex="-1">
-<div class="modal-dialog modal-xl modal-dialog-scrollable">
+<div class="modal fade modal-view-rich" id="entityDetailModal" tabindex="-1">
+<div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
 <div class="modal-content animate__animated animate__zoomIn">
-<div class="modal-header" style="background:var(--green-light)">
-<h5 class="modal-title" id="entityDetailTitle"><i class="fa fa-eye text-success me-1"></i>
-                            تفصیلات</h5>
+<div class="modal-header">
+<h5 class="modal-title" id="entityDetailTitle"><i class="fa fa-eye"></i> تفصیلات</h5>
 <button class="btn-close" data-bs-dismiss="modal" type="button"></button>
 </div>
-<div class="modal-body" id="entityDetailBody" style="max-height:75vh;overflow-y:auto;font-size:.88rem">
+<div class="modal-body" id="entityDetailBody" style="max-height:78vh;overflow-y:auto">
 </div>
 <div class="modal-footer">
-<button class="btn-outline-green btn-sm" onclick="printEntityDetail()"><i class="fa fa-print"></i> پرنٹ</button>
-<button class="btn-outline-green btn-sm" data-bs-dismiss="modal"><i class="fa fa-times"></i> بند
-                            کریں</button>
+<button class="btn-gold btn-sm" onclick="downloadModalPDF('entityDetailBody','Madrasa_Detail_Report.pdf')" type="button"><i class="fa fa-file-pdf"></i> PDF ڈاؤن لوڈ</button>
+<button class="btn-primary-green btn-sm" onclick="printEntityDetail()" type="button"><i class="fa fa-print"></i> پرنٹ</button>
+<button class="btn-outline-green btn-sm" data-bs-dismiss="modal" type="button"><i class="fa fa-times"></i> بند کریں</button>
 </div>
 </div>
 </div>
@@ -5637,11 +6359,11 @@ html[data-theme="dark"] body {
 </div>
 </div>
 </div>
-<div class="modal fade" id="receiptModal" tabindex="-1">
-<div class="modal-dialog">
+<div class="modal fade modal-view-rich" id="receiptModal" tabindex="-1">
+<div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
 <div class="modal-content animate__animated animate__zoomIn">
 <div class="modal-header">
-<h5 class="modal-title">فیس رسید</h5>
+<h5 class="modal-title"><i class="fa fa-receipt"></i> سرکاری فیس رسید</h5>
 <button class="btn-close" data-bs-dismiss="modal" type="button"></button>
 </div>
 <div class="modal-body" id="receiptBody"></div>
@@ -5653,11 +6375,11 @@ html[data-theme="dark"] body {
 </div>
 </div>
 </div>
-<div class="modal fade" id="salSlipModal" tabindex="-1">
-<div class="modal-dialog">
+<div class="modal fade modal-view-rich" id="salSlipModal" tabindex="-1">
+<div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
 <div class="modal-content animate__animated animate__zoomIn">
 <div class="modal-header">
-<h5 class="modal-title">تنخواہ سلپ</h5>
+<h5 class="modal-title"><i class="fa fa-file-invoice-dollar"></i> ماہانہ تنخواہ سلپ</h5>
 <button class="btn-close" data-bs-dismiss="modal" type="button"></button>
 </div>
 <div class="modal-body" id="salSlipBody"></div>
@@ -5669,11 +6391,11 @@ html[data-theme="dark"] body {
 </div>
 </div>
 </div>
-<div class="modal fade" id="resultCardModal" tabindex="-1">
-<div class="modal-dialog">
+<div class="modal fade modal-view-rich" id="resultCardModal" tabindex="-1">
+<div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
 <div class="modal-content animate__animated animate__zoomIn">
 <div class="modal-header">
-<h5 class="modal-title">نتیجہ کارڈ</h5>
+<h5 class="modal-title"><i class="fa fa-award"></i> سرکاری مجموعی نتیجہ کارڈ</h5>
 <button class="btn-close" data-bs-dismiss="modal" type="button"></button>
 </div>
 <div class="modal-body" id="resultCardBody"></div>
@@ -6185,7 +6907,7 @@ html[data-theme="dark"] body {
 </div>
 </div>
 </div>
-<div class="modal fade" id="globalSearchModal" tabindex="-1">
+<div class="modal fade modal-view-rich" id="globalSearchModal" tabindex="-1">
 <div class="modal-dialog modal-lg">
 <div class="modal-content">
 <div class="modal-header">
@@ -6229,7 +6951,7 @@ html[data-theme="dark"] body {
 </div>
 </div>
 </div>
-<div class="modal fade" id="bulkExamModal" tabindex="-1">
+<div class="modal fade modal-view-rich" id="bulkExamModal" tabindex="-1">
 <div class="modal-dialog modal-xl modal-dialog-scrollable">
 <div class="modal-content">
 <div class="modal-header">
@@ -6258,7 +6980,7 @@ html[data-theme="dark"] body {
 </div>
 </div>
 </div>
-<div class="modal fade" id="meritListModal" tabindex="-1">
+<div class="modal fade modal-view-rich" id="meritListModal" tabindex="-1">
 <div class="modal-dialog modal-xl modal-dialog-scrollable">
 <div class="modal-content">
 <div class="modal-header">
@@ -6280,7 +7002,7 @@ html[data-theme="dark"] body {
 </div>
 </div>
 </div>
-<div class="modal fade" id="bulkChallanModal" tabindex="-1">
+<div class="modal fade modal-view-rich" id="bulkChallanModal" tabindex="-1">
 <div class="modal-dialog modal-xl modal-dialog-scrollable">
 <div class="modal-content">
 <div class="modal-header">
@@ -6303,7 +7025,7 @@ html[data-theme="dark"] body {
 </div>
 </div>
 </div>
-<div class="modal fade" id="quickDefaultersModal" tabindex="-1">
+<div class="modal fade modal-view-rich" id="quickDefaultersModal" tabindex="-1">
 <div class="modal-dialog modal-xl modal-dialog-scrollable">
 <div class="modal-content">
 <div class="modal-header">
@@ -7215,109 +7937,281 @@ html[data-theme="dark"] body {
                 Swal.fire({ toast: true, position: 'top-end', icon: icons[type] || 'info', title: msg, showConfirmButton: false, timer: 3000, timerProgressBar: true, customClass: { popup: 'swal2-toast-custom' } });
             }
             function showEntityDetail(title, html) {
-                document.getElementById('entityDetailTitle').innerHTML = `<i class="fa fa-eye text-success me-1"></i> ${title}`;
-                document.getElementById('entityDetailBody').innerHTML = html;
-                new bootstrap.Modal(document.getElementById('entityDetailModal')).show();
+                document.getElementById('entityDetailTitle').innerHTML = `<i class="fa fa-id-card"></i> ${title}`;
+                const body = document.getElementById('entityDetailBody');
+                body.innerHTML = html;
+                body.scrollTop = 0;
+                bootstrap.Modal.getOrCreateInstance(document.getElementById('entityDetailModal')).show();
+            }
+            function switchVdTab(btn, panelKey) {
+                const container = btn.closest('.vd-container') || document.getElementById('entityDetailBody');
+                if (!container) return;
+                container.querySelectorAll('.vd-tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const panels = container.querySelectorAll('.vd-tab-panel');
+                panels.forEach(p => {
+                    if (panelKey === 'all' || p.dataset.panel === panelKey) {
+                        p.classList.remove('vd-hidden');
+                    } else {
+                        p.classList.add('vd-hidden');
+                    }
+                });
+            }
+            function closeEntityAndRun(fn) {
+                const el = document.getElementById('entityDetailModal');
+                const inst = bootstrap.Modal.getInstance(el);
+                if (inst) inst.hide();
+                setTimeout(() => { if (typeof fn === 'function') fn(); }, 180);
+            }
+            function vdField(icon, label, value, spanTwo = false) {
+                return `<div class="vd-field${spanTwo ? ' vd-span-2' : ''}"><div class="vd-field-label"><i class="fa fa-${icon}"></i> ${label}</div><div class="vd-field-val">${value || '—'}</div></div>`;
+            }
+            function vdKpi(icon, tone, label, val, sub = '') {
+                return `<div class="vd-kpi"><div class="vd-kpi-icon ${tone}"><i class="fa fa-${icon}"></i></div><div><div class="vd-kpi-label">${label}</div><div class="vd-kpi-val">${val}</div>${sub ? `<div class="vd-kpi-sub">${sub}</div>` : ''}</div></div>`;
+            }
+            function vdAttBar(pCount, lCount, aCount) {
+                const tot = pCount + lCount + aCount;
+                const pPct = tot ? ((pCount / tot) * 100).toFixed(1) : '0.0';
+                const lPct = tot ? ((lCount / tot) * 100).toFixed(1) : '0.0';
+                const aPct = tot ? ((aCount / tot) * 100).toFixed(1) : '0.0';
+                return `<div class="vd-att-bar-wrap">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <strong style="font-size:.9rem;color:var(--green-dark)">حاضری تناسب (کل ${tot} ایام)</strong>
+                        <span class="badge bg-${parseFloat(pPct) >= 75 ? 'success' : parseFloat(pPct) >= 50 ? 'warning text-dark' : 'danger'}" style="font-size:.84rem">${pPct}% حاضری</span>
+                    </div>
+                    <div class="vd-att-track">
+                        <div class="vd-att-seg-p" style="width:${pPct}%" title="حاضر: ${pCount}"></div>
+                        <div class="vd-att-seg-l" style="width:${lPct}%" title="رخصت: ${lCount}"></div>
+                        <div class="vd-att-seg-a" style="width:${aPct}%" title="غائب: ${aCount}"></div>
+                    </div>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <span class="badge-green"><i class="fa fa-check-circle me-1"></i>حاضر: ${pCount} (${pPct}%)</span>
+                        <span class="badge-gold"><i class="fa fa-clock me-1"></i>رخصت: ${lCount} (${lPct}%)</span>
+                        <span class="badge-red"><i class="fa fa-times-circle me-1"></i>غائب: ${aCount} (${aPct}%)</span>
+                    </div>
+                </div>`;
             }
             function printEntityDetail() {
                 document.getElementById('printArea').innerHTML = document.getElementById('entityDetailBody').innerHTML;
                 window.print();
             }
-            function detailSection(icon, title, content) {
-                return `<div class="mb-3"><h6 style="color:var(--green-primary);border-bottom:2px solid var(--green-light);padding-bottom:.4rem;margin-bottom:.5rem"><i class="fa fa-${icon} me-1"></i> ${title}</h6>${content}</div>`;
+            function detailSection(icon, title, content, badgeText = '') {
+                return `<div class="vd-section-card"><div class="vd-section-head"><h6 class="vd-section-title"><i class="fa fa-${icon}"></i> ${title}</h6>${badgeText ? `<span class="badge bg-light text-dark border">${badgeText}</span>` : ''}</div>${content}</div>`;
             }
             function detailRow(label, value) {
-                return `<div class="row mb-1"><div class="col-4 col-md-3 text-muted" style="font-size:.82rem">${label}</div><div class="col-8 col-md-9">${value || '—'}</div></div>`;
+                return `<div class="vd-field"><div class="vd-field-label">${label}</div><div class="vd-field-val">${value || '—'}</div></div>`;
             }
             function miniTable(headers, rows) {
-                if (!rows.length) return '<div class="text-muted text-center p-2" style="font-size:.8rem">کوئی ریکارڈ نہیں</div>';
-                return `<div class="table-responsive"><table class="table table-sm table-bordered table-striped mb-0"><thead><tr style="background:var(--green-light);font-size:.78rem">${headers.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody style="font-size:.8rem">${rows.join('')}</tbody></table></div>`;
+                if (!rows.length) return '<div class="text-muted text-center p-3" style="font-size:.86rem;background:rgba(26,107,60,.03);border-radius:.6rem;border:1px dashed #d3e4da"><i class="fa fa-folder-open me-1 opacity-50"></i> کوئی ریکارڈ دستیاب نہیں</div>';
+                return `<div class="table-responsive"><table class="table table-sm table-hover align-middle mb-0" style="font-size:.84rem"><thead><tr style="background:#edf7f1;color:#0f4c29;border-bottom:2px solid #c6e0d0">${headers.map(h => `<th class="py-2 px-2">${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
             }
             async function viewStudent(id) {
-                const [s, classes, feeCols, attendance, exams, fines, library, hostel] = await Promise.all([
+                const [s, classes, feeCols, attendance, exams, fines, library, hostel, hifzList] = await Promise.all([
                     dbGet('students', id), dbGetAll('classes'), dbGetAll('feecollections'),
                     dbGetAll('attendance'), dbGetAll('exams'), dbGetAll('fines'),
-                    dbGetAll('library'), dbGetAll('hostel')
+                    dbGetAll('library'), dbGetAll('hostel'), dbGetAll('hifzStudents')
                 ]);
                 if (!s) return;
                 const cls = classes.find(c => c.id === s.classId);
                 const statusColors = { active: 'green', withdrawn: 'red', graduated: 'gold', suspended: 'red' };
                 const statusLabels = { active: 'فعال', withdrawn: 'دستبردار', graduated: 'فارغ التحصیل', suspended: 'معطل' };
-                let info = detailRow('داخلہ نمبر', escapeHtml(s.enrollNo));
-                info += detailRow('نام', escapeHtml(s.name));
-                info += detailRow('والد کا نام', escapeHtml(s.fatherName));
-                info += detailRow('جماعت', cls ? escapeHtml(cls.name) : '—');
-                info += detailRow('جنس', escapeHtml(s.gender || ''));
-                info += detailRow('تاریخ پیدائش', s.dob || '—');
-                info += detailRow('بلڈ گروپ', s.bloodGroup || '—');
-                info += detailRow('سرپرست / ولی', escapeHtml(s.guardianName || ''));
-                info += detailRow('رابطہ', escapeHtml(s.contact || ''));
-                info += detailRow('ایمرجنسی رابطہ', escapeHtml(s.emergencyContact || ''));
-                info += detailRow('پتہ', escapeHtml(s.address || ''));
-                info += detailRow('حالت', `<span class="badge-${statusColors[s.status] || 'green'}">${statusLabels[s.status] || 'فعال'}</span>`);
-                info += detailRow('سابقہ تعلیم', escapeHtml(s.prevEducation || ''));
-                info += detailRow('تاریخ داخلہ', s.enrollDate || '—');
-                if (s.photo) info += `<div class="text-center mt-2"><img src="${s.photo}" style="max-width:100px;max-height:100px;border-radius:8px;border:2px solid var(--green-primary)" alt="photo"/></div>`;
+                const stStatus = statusLabels[s.status] || 'فعال';
+                const stColor = statusColors[s.status] || 'green';
+
                 const sFees = feeCols.filter(f => f.studentId === s.id).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
                 const totalPaid = sFees.reduce((a, b) => a + (b.paid || 0), 0);
-                const feeRows = sFees.map(f => `<tr><td>${f.receiptNo || f.id}</td><td>${f.type || ''}</td><td>${f.month || ''}</td><td>Rs ${(f.paid || 0).toLocaleString()}</td><td>${f.method || ''}</td><td>${f.date || ''}</td></tr>`);
-                const feeSummary = `<div class="mb-2"><span class="badge bg-success me-1">کل ادا شدہ: Rs ${totalPaid.toLocaleString()}</span>${cls ? `<span class="badge bg-info text-dark">ماہانہ فیس: Rs ${(cls.monthlyFee || 0).toLocaleString()}</span>` : ''}</div>`;
                 const sAtt = attendance.filter(a => a.studentId === s.id);
                 const pCount = sAtt.filter(a => a.status === 'ح').length;
                 const aCount = sAtt.filter(a => a.status === 'غ').length;
                 const lCount = sAtt.filter(a => a.status === 'ر').length;
-                const attPct = sAtt.length > 0 ? ((pCount / sAtt.length) * 100).toFixed(1) : '0';
-                const attSummary = `<div class="d-flex gap-2 flex-wrap"><span class="badge-green">حاضر: ${pCount}</span><span class="badge-red">غائب: ${aCount}</span><span class="badge-gold">رخصت: ${lCount}</span><span class="badge bg-info text-dark">کل: ${sAtt.length}</span><span class="badge bg-${attPct >= 75 ? 'success' : attPct >= 50 ? 'warning' : 'danger'}">فیصد: ${attPct}%</span></div>`;
+                const attPct = sAtt.length > 0 ? ((pCount / sAtt.length) * 100).toFixed(1) : '0.0';
                 const sExams = exams.filter(e => e.studentId === s.id);
-                const examRows = sExams.map(e => { const c = classes.find(cl => cl.id === e.classId); return `<tr><td>${escapeHtml(e.examName)}</td><td>${escapeHtml(e.subject)}</td><td>${e.obtained}/${e.total}</td><td>${e.percent}</td><td>${e.grade}</td><td><span style="color:${e.result === 'پاس' ? 'green' : 'red'}">${e.result}</span></td></tr>`; });
+                const avgExam = sExams.length ? (sExams.reduce((a, e) => a + (e.total ? (e.obtained / e.total) * 100 : 0), 0) / sExams.length).toFixed(1) : '—';
                 const sFines = fines.filter(f => f.studentId === s.id);
-                const fineRows = sFines.map(f => `<tr><td>${escapeHtml(f.type)}</td><td>Rs ${(f.amount || 0).toLocaleString()}</td><td><span class="badge-${f.status === 'paid' ? 'green' : 'red'}">${f.status === 'paid' ? 'ادا شدہ' : 'باقی'}</span></td><td>${f.date || ''}</td></tr>`);
+                const unpaidFines = sFines.filter(f => f.status !== 'paid').reduce((a, b) => a + (b.amount || 0), 0);
                 const sLib = library.filter(l => l.studentId === s.id);
-                const libRows = sLib.map(l => `<tr><td>${escapeHtml(l.bookName)}</td><td>${l.issueDate || ''}</td><td>${l.dueDate || ''}</td><td><span class="badge-${l.status === 'returned' ? 'green' : 'gold'}">${l.status === 'returned' ? 'واپس' : 'جاری'}</span></td></tr>`);
+                const activeBooks = sLib.filter(l => l.status !== 'returned').length;
                 const sHostel = hostel.filter(h => h.studentId === s.id);
-                const hostelRows = sHostel.map(h => `<tr><td>${escapeHtml(h.room)}</td><td><span class="badge-${h.residentStatus === 'active' ? 'green' : 'red'}">${h.residentStatus === 'active' ? 'مقیم' : 'چھوڑ چکا'}</span></td><td>Rs ${(h.messFee || 0).toLocaleString()}</td><td>${h.checkInDate || '—'}</td><td>${h.checkOutDate || '—'}</td></tr>`);
-                let html = detailSection('user', 'ذاتی معلومات', info);
-                html += detailSection('money-bill-wave', `فیس ہسٹری (${sFees.length})`, feeSummary + miniTable(['رسید#', 'قسم', 'ماہ', 'رقم', 'طریقہ', 'تاریخ'], feeRows));
-                html += detailSection('clipboard-check', 'حاضری خلاصہ', attSummary);
-                html += detailSection('pen-nib', `امتحانات (${sExams.length})`, miniTable(['امتحان', 'مضمون', 'نمبر', 'فیصد', 'گریڈ', 'نتیجہ'], examRows));
-                html += detailSection('balance-scale-left', `جرمانے (${sFines.length})`, miniTable(['قسم', 'رقم', 'حالت', 'تاریخ'], fineRows));
-                html += detailSection('book-reader', `لائبریری (${sLib.length})`, miniTable(['کتاب', 'جاری', 'واپسی', 'حالت'], libRows));
-                if (sHostel.length) html += detailSection('bed', 'ہاسٹل', miniTable(['کمرہ', 'حالت', 'میس فیس', 'داخلہ', 'اخراج'], hostelRows));
-                showEntityDetail(`طالب علم: ${escapeHtml(s.name)}`, html);
+                const sHifz = hifzList.find(h => h.studentId === s.id);
+
+                const avatarHtml = s.photo
+                    ? `<img src="${s.photo}" class="vd-avatar" alt="${escapeHtml(s.name)}"/>`
+                    : `<div class="vd-avatar-placeholder">${escapeHtml((s.name || 'ط').trim().charAt(0))}</div>`;
+                const waDigits = String(s.contact || '').replace(/\D/g, '');
+                const waBtn = waDigits ? `<a class="vd-action-btn vd-btn-wa" href="https://wa.me/${waDigits.startsWith('0') ? '92' + waDigits.slice(1) : waDigits}" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> واٹس ایپ</a>` : '';
+                const hifzBtn = sHifz ? `<button type="button" class="vd-action-btn" onclick="viewHifzReportCard(${sHifz.id})"><i class="fa fa-quran"></i> حفظ رپورٹ</button>` : '';
+
+                const heroHtml = `<div class="vd-hero">
+                    <div class="vd-hero-inner">
+                        <div class="vd-hero-main">
+                            ${avatarHtml}
+                            <div>
+                                <h4 class="vd-hero-name">${escapeHtml(s.name)}</h4>
+                                <div class="vd-hero-sub">ولدیت: <strong>${escapeHtml(s.fatherName || '—')}</strong> ${cls ? `• جماعت: <strong>${escapeHtml(cls.name)}</strong>` : ''}</div>
+                                <div class="vd-hero-badges">
+                                    <span class="vd-chip vd-chip-gold"><i class="fa fa-hashtag"></i> ${escapeHtml(s.enrollNo || String(s.id))}</span>
+                                    <span class="vd-chip vd-chip-${stColor}"><i class="fa fa-circle" style="font-size:.5rem"></i> ${stStatus}</span>
+                                    ${s.enrollDate ? `<span class="vd-chip"><i class="fa fa-calendar-alt"></i> داخلہ: ${escapeHtml(s.enrollDate)}</span>` : ''}
+                                    ${s.bloodGroup ? `<span class="vd-chip"><i class="fa fa-tint"></i> ${escapeHtml(s.bloodGroup)}</span>` : ''}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="vd-hero-actions">
+                            ${(!currentUser || currentUser.role === 'admin' || currentUser.role === 'clerk') ? `<button type="button" class="vd-action-btn" onclick="closeEntityAndRun(() => editStudent(${s.id}))"><i class="fa fa-edit"></i> ترمیم</button>` : ''}
+                            ${hifzBtn}
+                            ${waBtn}
+                        </div>
+                    </div>
+                </div>`;
+
+                const kpiHtml = `<div class="vd-kpi-grid">
+                    ${vdKpi('clipboard-check', 'emerald', 'حاضری شرح', `${attPct}%`, `${pCount} حاضر / ${sAtt.length} کل`)}
+                    ${vdKpi('money-bill-wave', 'blue', 'کل ادا شدہ فیس', `Rs ${totalPaid.toLocaleString()}`, `${sFees.length} رسیدیں`)}
+                    ${vdKpi('award', 'gold', 'امتحانی اوسط', avgExam === '—' ? '—' : `${avgExam}%`, `${sExams.length} پرچے`)}
+                    ${vdKpi('exclamation-circle', unpaidFines > 0 ? 'rose' : 'emerald', 'باقی جرمانے / کتب', unpaidFines > 0 ? `Rs ${unpaidFines.toLocaleString()}` : 'صاف (Rs 0)', `${activeBooks} جاری کتب`)}
+                </div>`;
+
+                const tabsHtml = `<div class="vd-tabs">
+                    <button type="button" class="vd-tab-btn active" onclick="switchVdTab(this,'all')"><i class="fa fa-th-large"></i> مکمل جائزہ</button>
+                    <button type="button" class="vd-tab-btn" onclick="switchVdTab(this,'profile')"><i class="fa fa-user"></i> ذاتی معلومات</button>
+                    <button type="button" class="vd-tab-btn" onclick="switchVdTab(this,'finance')"><i class="fa fa-wallet"></i> فیس و جرمانے <span class="vd-tab-count">${sFees.length + sFines.length}</span></button>
+                    <button type="button" class="vd-tab-btn" onclick="switchVdTab(this,'academics')"><i class="fa fa-graduation-cap"></i> حاضری و امتحانات <span class="vd-tab-count">${sExams.length}</span></button>
+                    <button type="button" class="vd-tab-btn" onclick="switchVdTab(this,'campus')"><i class="fa fa-building"></i> کتب خانہ و ہاسٹل <span class="vd-tab-count">${sLib.length + sHostel.length}</span></button>
+                </div>`;
+
+                const infoGrid = `<div class="vd-info-grid">
+                    ${vdField('id-badge', 'داخلہ نمبر', escapeHtml(s.enrollNo))}
+                    ${vdField('user', 'نام طالب علم', escapeHtml(s.name))}
+                    ${vdField('user-friends', 'والد کا نام', escapeHtml(s.fatherName))}
+                    ${vdField('school', 'جماعت', cls ? `<a href="#" onclick="viewClass(${cls.id});return false;" style="color:var(--green-primary);text-decoration:underline">${escapeHtml(cls.name)}</a>` : '—')}
+                    ${vdField('venus-mars', 'جنس', escapeHtml(s.gender || '—'))}
+                    ${vdField('birthday-cake', 'تاریخ پیدائش', escapeHtml(s.dob || '—'))}
+                    ${vdField('tint', 'بلڈ گروپ', escapeHtml(s.bloodGroup || '—'))}
+                    ${vdField('user-shield', 'سرپرست / ولی', escapeHtml(s.guardianName || '—'))}
+                    ${vdField('phone', 'رابطہ نمبر', escapeHtml(s.contact || '—'))}
+                    ${vdField('phone-alt', 'ایمرجنسی رابطہ', escapeHtml(s.emergencyContact || '—'))}
+                    ${vdField('book-open', 'سابقہ تعلیم', escapeHtml(s.prevEducation || '—'))}
+                    ${vdField('calendar-check', 'تاریخ داخلہ', escapeHtml(s.enrollDate || '—'))}
+                    ${vdField('map-marker-alt', 'مکمل پتہ', escapeHtml(s.address || '—'), true)}
+                    ${vdField('check-circle', 'موجودہ حالت', `<span class="badge-${stColor}">${stStatus}</span>`)}
+                </div>`;
+
+                const feeRows = sFees.map(f => `<tr><td><span class="latin fw-semibold">${escapeHtml(String(f.receiptNo || f.id))}</span></td><td>${escapeHtml(f.type || '')}</td><td>${escapeHtml(f.month || '')}</td><td><strong class="text-success">Rs ${(f.paid || 0).toLocaleString()}</strong></td><td>${escapeHtml(f.method || '')}</td><td>${escapeHtml(f.date || '')}</td><td><button type="button" class="btn btn-sm btn-outline-success py-0 px-2" onclick="closeEntityAndRun(() => viewReceipt(${f.id}))"><i class="fa fa-receipt"></i></button></td></tr>`);
+                const feeSummary = `<div class="d-flex gap-2 flex-wrap mb-3"><span class="badge bg-success py-2 px-3">کل ادا شدہ: Rs ${totalPaid.toLocaleString()}</span>${cls ? `<span class="badge bg-info text-dark py-2 px-3">ماہانہ فیس: Rs ${(cls.monthlyFee || 0).toLocaleString()}</span>` : ''}</div>`;
+                const examRows = sExams.map(e => {
+                    const ep = e.total ? Math.round((e.obtained / e.total) * 100) : 0;
+                    return `<tr><td><strong>${escapeHtml(e.examName)}</strong></td><td>${escapeHtml(e.subject)}</td><td>${e.obtained} / ${e.total}</td><td><div class="d-flex align-items-center gap-2"><div class="vd-mini-bar"><div style="width:${Math.min(100, ep)}%;background:${ep >= 50 ? '#16a34a' : '#dc2626'}"></div></div><span>${ep}%</span></div></td><td><span class="badge bg-light text-dark border">${escapeHtml(e.grade || '')}</span></td><td><span class="badge-${e.result === 'پاس' ? 'green' : 'red'}">${escapeHtml(e.result || '')}</span></td></tr>`;
+                });
+                const fineRows = sFines.map(f => `<tr><td>${escapeHtml(f.type)}</td><td><strong>Rs ${(f.amount || 0).toLocaleString()}</strong></td><td><span class="badge-${f.status === 'paid' ? 'green' : 'red'}">${f.status === 'paid' ? 'ادا شدہ' : 'باقی'}</span></td><td>${escapeHtml(f.date || '')}</td></tr>`);
+                const libRows = sLib.map(l => `<tr><td><strong>${escapeHtml(l.bookName)}</strong></td><td>${escapeHtml(l.issueDate || '')}</td><td>${escapeHtml(l.dueDate || '')}</td><td><span class="badge-${l.status === 'returned' ? 'green' : 'gold'}">${l.status === 'returned' ? 'واپس' : 'جاری'}</span></td></tr>`);
+                const hostelRows = sHostel.map(h => `<tr><td><strong>${escapeHtml(h.room)}</strong></td><td><span class="badge-${h.residentStatus === 'active' ? 'green' : 'red'}">${h.residentStatus === 'active' ? 'مقیم' : 'چھوڑ چکا'}</span></td><td>Rs ${(h.messFee || 0).toLocaleString()}</td><td>${escapeHtml(h.checkInDate || '—')}</td><td>${escapeHtml(h.checkOutDate || '—')}</td></tr>`);
+
+                const html = `<div class="vd-container">
+                    ${heroHtml}
+                    ${kpiHtml}
+                    ${tabsHtml}
+                    <div class="vd-tab-panel" data-panel="profile">
+                        ${detailSection('user', 'ذاتی و داخلہ معلومات', infoGrid)}
+                    </div>
+                    <div class="vd-tab-panel" data-panel="finance">
+                        ${detailSection('money-bill-wave', `فیس وصولی ہسٹری (${sFees.length})`, feeSummary + miniTable(['رسید#', 'قسم', 'ماہ', 'رقم', 'طریقہ', 'تاریخ', 'رسید'], feeRows))}
+                        ${detailSection('balance-scale-left', `جرمانے و بقایا (${sFines.length})`, miniTable(['قسم', 'رقم', 'حالت', 'تاریخ'], fineRows))}
+                    </div>
+                    <div class="vd-tab-panel" data-panel="academics">
+                        ${detailSection('clipboard-check', 'حاضری کارکردگی', vdAttBar(pCount, lCount, aCount))}
+                        ${detailSection('pen-nib', `امتحانی نتائج (${sExams.length})`, miniTable(['امتحان', 'مضمون', 'نمبر', 'فیصد', 'گریڈ', 'نتیجہ'], examRows))}
+                    </div>
+                    <div class="vd-tab-panel" data-panel="campus">
+                        ${detailSection('book-reader', `کتب خانہ ریکارڈ (${sLib.length})`, miniTable(['کتاب', 'جاری', 'واپسی', 'حالت'], libRows))}
+                        ${detailSection('bed', `دارالاقامہ / ہاسٹل (${sHostel.length})`, miniTable(['کمرہ', 'حالت', 'میس فیس', 'داخلہ', 'اخراج'], hostelRows))}
+                    </div>
+                </div>`;
+                showEntityDetail(`طالب علم پروفائل — ${escapeHtml(s.name)}`, html);
             }
             async function viewTeacher(id) {
-                const [t, classes, salaries, staffAtt, timetables] = await Promise.all([
+                const [t, classes, salaries, staffAtt, students] = await Promise.all([
                     dbGet('teachers', id), dbGetAll('classes'), dbGetAll('salaries'),
-                    dbGetAll('staffattendance'), dbGetAll('timetable')
+                    dbGetAll('staffattendance'), dbGetAll('students')
                 ]);
                 if (!t) return;
-                let info = detailRow('نام', escapeHtml(t.name));
-                info += detailRow('مضامین', escapeHtml(t.subjects || ''));
-                info += detailRow('موبائل', escapeHtml(t.mobile || ''));
-                info += detailRow('تنخواہ', `Rs ${(t.salary || 0).toLocaleString()}`);
-                info += detailRow('تقرری تاریخ', t.appointDate || '—');
-                info += detailRow('تعلیم', escapeHtml(t.qualification || ''));
-                if (t.photo) info += `<div class="text-center mt-2"><img src="${t.photo}" style="max-width:100px;max-height:100px;border-radius:8px;border:2px solid var(--green-primary)" alt="photo"/></div>`;
                 const tClasses = classes.filter(c => parseInt(c.teacher) === t.id);
-                const classRows = tClasses.map(c => {
-                    return `<tr><td>${escapeHtml(c.name)}</td><td>${escapeHtml(c.subjects || '')}</td><td>Rs ${(c.monthlyFee || 0).toLocaleString()}</td></tr>`;
-                });
                 const tSalaries = salaries.filter(s => s.teacherId === t.id).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
                 const totalSalPaid = tSalaries.reduce((a, b) => a + (b.paid || 0), 0);
                 const totalSalBal = tSalaries.reduce((a, b) => a + (b.balance || 0), 0);
-                const salRows = tSalaries.map(s => `<tr><td>${s.slipId || s.id}</td><td>${s.month || ''}</td><td>Rs ${(s.fixedSalary || 0).toLocaleString()}</td><td>Rs ${(s.paid || 0).toLocaleString()}</td><td>Rs ${(s.balance || 0).toLocaleString()}</td><td>${s.date || ''}</td></tr>`);
-                const salSummary = `<div class="mb-2"><span class="badge bg-success me-1">کل ادا: Rs ${totalSalPaid.toLocaleString()}</span><span class="badge bg-danger">کل باقی: Rs ${totalSalBal.toLocaleString()}</span></div>`;
                 const tAtt = staffAtt.filter(a => a.teacherId === t.id);
                 const pCount = tAtt.filter(a => a.status === 'ح').length;
                 const aCount = tAtt.filter(a => a.status === 'غ').length;
                 const lCount = tAtt.filter(a => a.status === 'ر').length;
-                const attPct = tAtt.length > 0 ? ((pCount / tAtt.length) * 100).toFixed(1) : '0';
-                const attSummary = `<div class="d-flex gap-2 flex-wrap"><span class="badge-green">حاضر: ${pCount}</span><span class="badge-red">غائب: ${aCount}</span><span class="badge-gold">رخصت: ${lCount}</span><span class="badge bg-info text-dark">کل: ${tAtt.length}</span><span class="badge bg-${attPct >= 75 ? 'success' : attPct >= 50 ? 'warning' : 'danger'}">فیصد: ${attPct}%</span></div>`;
-                let html = detailSection('user-tie', 'ذاتی معلومات', info);
-                html += detailSection('school', `تدریسی جماعتیں (${tClasses.length})`, miniTable(['جماعت', 'مضامین', 'ماہانہ فیس'], classRows));
-                html += detailSection('wallet', `تنخواہ ہسٹری (${tSalaries.length})`, salSummary + miniTable(['سلپ#', 'ماہ', 'مقررہ', 'ادا شدہ', 'باقی', 'تاریخ'], salRows));
-                html += detailSection('user-clock', 'حاضری خلاصہ', attSummary);
-                showEntityDetail(`استاد: ${escapeHtml(t.name)}`, html);
+                const attPct = tAtt.length > 0 ? ((pCount / tAtt.length) * 100).toFixed(1) : '0.0';
+
+                const avatarHtml = t.photo
+                    ? `<img src="${t.photo}" class="vd-avatar" alt="${escapeHtml(t.name)}"/>`
+                    : `<div class="vd-avatar-placeholder"><i class="fa fa-chalkboard-teacher" style="font-size:1.85rem"></i></div>`;
+                const waDigits = String(t.mobile || '').replace(/\D/g, '');
+                const waBtn = waDigits ? `<a class="vd-action-btn vd-btn-wa" href="https://wa.me/${waDigits.startsWith('0') ? '92' + waDigits.slice(1) : waDigits}" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> واٹس ایپ</a>` : '';
+
+                const heroHtml = `<div class="vd-hero">
+                    <div class="vd-hero-inner">
+                        <div class="vd-hero-main">
+                            ${avatarHtml}
+                            <div>
+                                <h4 class="vd-hero-name">${escapeHtml(t.name)}</h4>
+                                <div class="vd-hero-sub">${escapeHtml(t.qualification || 'استادِ مدرسہ')} ${t.subjects ? `• مضامین: <strong>${escapeHtml(t.subjects)}</strong>` : ''}</div>
+                                <div class="vd-hero-badges">
+                                    <span class="vd-chip vd-chip-gold"><i class="fa fa-wallet"></i> Rs ${(t.salary || 0).toLocaleString()} / ماہ</span>
+                                    <span class="vd-chip vd-chip-green"><i class="fa fa-school"></i> ${tClasses.length} جماعتیں</span>
+                                    ${t.appointDate ? `<span class="vd-chip"><i class="fa fa-calendar-alt"></i> تقرری: ${escapeHtml(t.appointDate)}</span>` : ''}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="vd-hero-actions">
+                            ${(!currentUser || currentUser.role === 'admin') ? `<button type="button" class="vd-action-btn" onclick="closeEntityAndRun(() => editTeacher(${t.id}))"><i class="fa fa-edit"></i> ترمیم</button>` : ''}
+                            ${waBtn}
+                        </div>
+                    </div>
+                </div>`;
+
+                const kpiHtml = `<div class="vd-kpi-grid">
+                    ${vdKpi('money-check-alt', 'emerald', 'مقررہ ماہانہ تنخواہ', `Rs ${(t.salary || 0).toLocaleString()}`, 'ماہانہ مشاہرہ')}
+                    ${vdKpi('school', 'blue', 'تدریسی جماعتیں', `${tClasses.length}`, 'تفویض کردہ')}
+                    ${vdKpi('hand-holding-usd', 'gold', 'کل ادا شدہ تنخواہ', `Rs ${totalSalPaid.toLocaleString()}`, totalSalBal > 0 ? `باقی: Rs ${totalSalBal.toLocaleString()}` : `${tSalaries.length} سلپس`)}
+                    ${vdKpi('user-clock', parseFloat(attPct) >= 75 ? 'emerald' : 'rose', 'حاضری شرح', `${attPct}%`, `${pCount} حاضر / ${tAtt.length} کل`)}
+                </div>`;
+
+                const tabsHtml = `<div class="vd-tabs">
+                    <button type="button" class="vd-tab-btn active" onclick="switchVdTab(this,'all')"><i class="fa fa-th-large"></i> مکمل جائزہ</button>
+                    <button type="button" class="vd-tab-btn" onclick="switchVdTab(this,'profile')"><i class="fa fa-user-tie"></i> ذاتی معلومات</button>
+                    <button type="button" class="vd-tab-btn" onclick="switchVdTab(this,'classes')"><i class="fa fa-school"></i> جماعتیں <span class="vd-tab-count">${tClasses.length}</span></button>
+                    <button type="button" class="vd-tab-btn" onclick="switchVdTab(this,'salary')"><i class="fa fa-wallet"></i> تنخواہ <span class="vd-tab-count">${tSalaries.length}</span></button>
+                    <button type="button" class="vd-tab-btn" onclick="switchVdTab(this,'att')"><i class="fa fa-user-clock"></i> حاضری</button>
+                </div>`;
+
+                const infoGrid = `<div class="vd-info-grid">
+                    ${vdField('user-tie', 'نام استاد', escapeHtml(t.name))}
+                    ${vdField('graduation-cap', 'تعلیم / سند', escapeHtml(t.qualification || '—'))}
+                    ${vdField('book', 'مضامین', escapeHtml(t.subjects || '—'))}
+                    ${vdField('phone', 'موبائل نمبر', escapeHtml(t.mobile || '—'))}
+                    ${vdField('wallet', 'ماہانہ تنخواہ', `Rs ${(t.salary || 0).toLocaleString()}`)}
+                    ${vdField('calendar-alt', 'تقرری تاریخ', escapeHtml(t.appointDate || '—'))}
+                </div>`;
+
+                const classRows = tClasses.map(c => {
+                    const cnt = students.filter(st => st.classId === c.id).length;
+                    return `<tr><td><a href="#" onclick="viewClass(${c.id});return false;" style="color:var(--green-primary);font-weight:700;text-decoration:underline">${escapeHtml(c.name)}</a></td><td>${escapeHtml(c.subjects || '—')}</td><td><span class="badge-green">${cnt} طلبا</span></td><td>Rs ${(c.monthlyFee || 0).toLocaleString()}</td></tr>`;
+                });
+                const salRows = tSalaries.map(s => `<tr><td><span class="latin fw-semibold">${escapeHtml(String(s.slipId || s.id))}</span></td><td>${escapeHtml(s.month || '')}</td><td>Rs ${(s.fixedSalary || 0).toLocaleString()}</td><td><strong class="text-success">Rs ${(s.paid || 0).toLocaleString()}</strong></td><td><span class="badge-${(s.balance || 0) > 0 ? 'red' : 'green'}">Rs ${(s.balance || 0).toLocaleString()}</span></td><td>${escapeHtml(s.date || '')}</td><td><button type="button" class="btn btn-sm btn-outline-success py-0 px-2" onclick="closeEntityAndRun(() => viewSalSlip(${s.id}))"><i class="fa fa-file-invoice"></i></button></td></tr>`);
+                const salSummary = `<div class="d-flex gap-2 flex-wrap mb-3"><span class="badge bg-success py-2 px-3">کل ادا شدہ: Rs ${totalSalPaid.toLocaleString()}</span><span class="badge bg-${totalSalBal > 0 ? 'danger' : 'secondary'} py-2 px-3">کل باقی: Rs ${totalSalBal.toLocaleString()}</span></div>`;
+
+                const html = `<div class="vd-container">
+                    ${heroHtml}
+                    ${kpiHtml}
+                    ${tabsHtml}
+                    <div class="vd-tab-panel" data-panel="profile">${detailSection('user-tie', 'ذاتی و تدریسی معلومات', infoGrid)}</div>
+                    <div class="vd-tab-panel" data-panel="classes">${detailSection('school', `تفویض کردہ جماعتیں (${tClasses.length})`, miniTable(['جماعت', 'مضامین', 'تعداد طلبا', 'ماہانہ فیس'], classRows))}</div>
+                    <div class="vd-tab-panel" data-panel="salary">${detailSection('wallet', `تنخواہ ادائیگی ہسٹری (${tSalaries.length})`, salSummary + miniTable(['سلپ#', 'ماہ', 'مقررہ', 'ادا شدہ', 'باقی', 'تاریخ', 'سلپ'], salRows))}</div>
+                    <div class="vd-tab-panel" data-panel="att">${detailSection('user-clock', 'حاضری کارکردگی', vdAttBar(pCount, lCount, aCount))}</div>
+                </div>`;
+                showEntityDetail(`استاد پروفائل — ${escapeHtml(t.name)}`, html);
             }
             async function viewClass(id) {
                 const [c, teachers, students, feeCols, exams, attendance] = await Promise.all([
@@ -7327,38 +8221,86 @@ html[data-theme="dark"] body {
                 if (!c) return;
                 const t = teachers.find(te => te.id == c.teacher);
                 const cStudents = students.filter(s => s.classId === c.id);
-                let info = detailRow('جماعت کا نام', escapeHtml(c.name));
-                info += detailRow('استاد', t ? escapeHtml(t.name) : '—');
-                info += detailRow('مضامین', escapeHtml(c.subjects || ''));
-                info += detailRow('ماہانہ فیس', `Rs ${(c.monthlyFee || 0).toLocaleString()}`);
-                info += detailRow('کل طلبا', `<span class="badge-green">${cStudents.length}</span>`);
+                const activeCount = cStudents.filter(s => !s.status || s.status === 'active').length;
+                const cFees = feeCols.filter(f => cStudents.some(s => s.id === f.studentId));
+                const totalCollected = cFees.reduce((a, b) => a + (b.paid || 0), 0);
+                const expectedMonthly = activeCount * (c.monthlyFee || 0);
+                const cAtt = attendance.filter(a => cStudents.some(s => s.id === a.studentId));
+                const totalP = cAtt.filter(a => a.status === 'ح').length;
+                const totalL = cAtt.filter(a => a.status === 'ر').length;
+                const totalA = cAtt.filter(a => a.status === 'غ').length;
+                const attPct = cAtt.length ? ((totalP / cAtt.length) * 100).toFixed(1) : '0.0';
+                const cExams = exams.filter(e => e.classId === c.id);
+                const examNames = [...new Set(cExams.map(e => e.examName))];
+
+                const heroHtml = `<div class="vd-hero">
+                    <div class="vd-hero-inner">
+                        <div class="vd-hero-main">
+                            <div class="vd-avatar-placeholder"><i class="fa fa-school" style="font-size:1.85rem"></i></div>
+                            <div>
+                                <h4 class="vd-hero-name">${escapeHtml(c.name)}</h4>
+                                <div class="vd-hero-sub">نگراں استاد: <strong>${t ? escapeHtml(t.name) : 'غیر متعین'}</strong> ${c.subjects ? `• مضامین: ${escapeHtml(c.subjects)}` : ''}</div>
+                                <div class="vd-hero-badges">
+                                    <span class="vd-chip vd-chip-green"><i class="fa fa-users"></i> ${cStudents.length} کل طلبا (${activeCount} فعال)</span>
+                                    <span class="vd-chip vd-chip-gold"><i class="fa fa-coins"></i> ماہانہ فیس: Rs ${(c.monthlyFee || 0).toLocaleString()}</span>
+                                    <span class="vd-chip"><i class="fa fa-pen-nib"></i> ${examNames.length} امتحانات</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="vd-hero-actions">
+                            ${(!currentUser || currentUser.role === 'admin') ? `<button type="button" class="vd-action-btn" onclick="closeEntityAndRun(() => editClass(${c.id}))"><i class="fa fa-edit"></i> ترمیم</button>` : ''}
+                            ${t ? `<button type="button" class="vd-action-btn" onclick="viewTeacher(${t.id})"><i class="fa fa-user-tie"></i> استاد پروفائل</button>` : ''}
+                        </div>
+                    </div>
+                </div>`;
+
+                const kpiHtml = `<div class="vd-kpi-grid">
+                    ${vdKpi('users', 'emerald', 'کل طلبا', `${cStudents.length}`, `${activeCount} فعال`)}
+                    ${vdKpi('coins', 'gold', 'ماہانہ متوقع فیس', `Rs ${expectedMonthly.toLocaleString()}`, `فی طالب علم Rs ${(c.monthlyFee || 0).toLocaleString()}`)}
+                    ${vdKpi('money-bill-wave', 'blue', 'کل وصول شدہ فیس', `Rs ${totalCollected.toLocaleString()}`, `${cFees.length} وصولیاں`)}
+                    ${vdKpi('clipboard-check', parseFloat(attPct) >= 75 ? 'emerald' : 'rose', 'جماعتی حاضری', `${attPct}%`, `${cAtt.length} ریکارڈز`)}
+                </div>`;
+
+                const tabsHtml = `<div class="vd-tabs">
+                    <button type="button" class="vd-tab-btn active" onclick="switchVdTab(this,'all')"><i class="fa fa-th-large"></i> مکمل جائزہ</button>
+                    <button type="button" class="vd-tab-btn" onclick="switchVdTab(this,'students')"><i class="fa fa-users"></i> طلبا فہرست <span class="vd-tab-count">${cStudents.length}</span></button>
+                    <button type="button" class="vd-tab-btn" onclick="switchVdTab(this,'exams')"><i class="fa fa-pen-nib"></i> امتحانات <span class="vd-tab-count">${examNames.length}</span></button>
+                    <button type="button" class="vd-tab-btn" onclick="switchVdTab(this,'stats')"><i class="fa fa-chart-pie"></i> حاضری و معلومات</button>
+                </div>`;
+
+                const infoGrid = `<div class="vd-info-grid">
+                    ${vdField('school', 'جماعت کا نام', escapeHtml(c.name))}
+                    ${vdField('user-tie', 'نگراں استاد', t ? `<a href="#" onclick="viewTeacher(${t.id});return false;" style="color:var(--green-primary);text-decoration:underline">${escapeHtml(t.name)}</a>` : '—')}
+                    ${vdField('coins', 'ماہانہ فیس', `Rs ${(c.monthlyFee || 0).toLocaleString()}`)}
+                    ${vdField('book', 'تدریسی مضامین', escapeHtml(c.subjects || '—'), true)}
+                    ${vdField('users', 'تعداد طلبا', `<span class="badge-green">${cStudents.length}</span>`)}
+                </div>`;
+
                 const studentRows = cStudents.map((s, i) => {
                     const statusLabels = { active: 'فعال', withdrawn: 'دستبردار', graduated: 'فارغ', suspended: 'معطل' };
                     const statusColors = { active: 'green', withdrawn: 'red', graduated: 'gold', suspended: 'red' };
-                    return `<tr><td>${i + 1}</td><td>${escapeHtml(s.enrollNo)}</td><td><a href="#" onclick="viewStudent(${s.id});return false;" style="color:var(--green-primary);text-decoration:underline">${escapeHtml(s.name)}</a></td><td>${escapeHtml(s.fatherName)}</td><td><span class="badge-${statusColors[s.status] || 'green'}">${statusLabels[s.status] || 'فعال'}</span></td></tr>`;
+                    return `<tr><td>${i + 1}</td><td><span class="latin fw-semibold">${escapeHtml(s.enrollNo)}</span></td><td><a href="#" onclick="viewStudent(${s.id});return false;" style="color:var(--green-primary);font-weight:700;text-decoration:underline">${escapeHtml(s.name)}</a></td><td>${escapeHtml(s.fatherName)}</td><td>${escapeHtml(s.contact || '—')}</td><td><span class="badge-${statusColors[s.status] || 'green'}">${statusLabels[s.status] || 'فعال'}</span></td></tr>`;
                 });
-                const cFees = feeCols.filter(f => cStudents.some(s => s.id === f.studentId));
-                const totalCollected = cFees.reduce((a, b) => a + (b.paid || 0), 0);
-                const expectedMonthly = cStudents.length * (c.monthlyFee || 0);
-                const feeSummary = `<div class="d-flex gap-2 flex-wrap mb-2"><span class="badge bg-success">کل وصول شدہ: Rs ${totalCollected.toLocaleString()}</span><span class="badge bg-info text-dark">ماہانہ متوقع: Rs ${expectedMonthly.toLocaleString()}</span></div>`;
-                const cExams = exams.filter(e => e.classId === c.id);
-                const examNames = [...new Set(cExams.map(e => e.examName))];
+
                 const examSummaryRows = examNames.map(en => {
                     const exs = cExams.filter(e => e.examName === en);
                     const avgPct = exs.length ? (exs.reduce((a, b) => a + (b.obtained / (b.total || 100) * 100), 0) / exs.length).toFixed(1) : '0';
                     const passCount = exs.filter(e => e.result === 'پاس').length;
-                    return `<tr><td>${escapeHtml(en)}</td><td>${exs.length}</td><td>${avgPct}%</td><td><span class="badge-green">${passCount}</span> / <span class="badge-red">${exs.length - passCount}</span></td></tr>`;
+                    return `<tr><td><strong>${escapeHtml(en)}</strong></td><td>${exs.length}</td><td><div class="d-flex align-items-center gap-2"><div class="vd-mini-bar"><div style="width:${Math.min(100, parseFloat(avgPct))}%;background:#1a6b3c"></div></div><strong>${avgPct}%</strong></div></td><td><span class="badge-green">${passCount} پاس</span> / <span class="badge-red">${exs.length - passCount} فیل</span></td></tr>`;
                 });
-                const cAtt = attendance.filter(a => cStudents.some(s => s.id === a.studentId));
-                const totalP = cAtt.filter(a => a.status === 'ح').length;
-                const totalA = cAtt.filter(a => a.status === 'غ').length;
-                const attSummary = `<div class="d-flex gap-2 flex-wrap"><span class="badge-green">کل حاضر: ${totalP}</span><span class="badge-red">کل غائب: ${totalA}</span><span class="badge bg-info text-dark">کل ریکارڈز: ${cAtt.length}</span></div>`;
-                let html = detailSection('school', 'جماعت کی معلومات', info);
-                html += detailSection('users', `طلبا فہرست (${cStudents.length})`, miniTable(['#', 'داخلہ#', 'نام', 'والد', 'حالت'], studentRows));
-                html += detailSection('money-bill-wave', 'فیس وصولی خلاصہ', feeSummary);
-                html += detailSection('pen-nib', `امتحانات خلاصہ (${examNames.length})`, miniTable(['امتحان', 'ریکارڈز', 'اوسط فیصد', 'پاس/فیل'], examSummaryRows));
-                html += detailSection('clipboard-check', 'حاضری خلاصہ', attSummary);
-                showEntityDetail(`جماعت: ${escapeHtml(c.name)}`, html);
+
+                const html = `<div class="vd-container">
+                    ${heroHtml}
+                    ${kpiHtml}
+                    ${tabsHtml}
+                    <div class="vd-tab-panel" data-panel="students">${detailSection('users', `طلبا فہرست (${cStudents.length})`, miniTable(['#', 'داخلہ#', 'نام طالب علم', 'والد کا نام', 'رابطہ', 'حالت'], studentRows))}</div>
+                    <div class="vd-tab-panel" data-panel="exams">${detailSection('pen-nib', `امتحانی کارکردگی (${examNames.length})`, miniTable(['امتحان', 'ریکارڈز', 'اوسط فیصد', 'پاس / فیل'], examSummaryRows))}</div>
+                    <div class="vd-tab-panel" data-panel="stats">
+                        ${detailSection('info-circle', 'جماعت کی تفصیلات', infoGrid)}
+                        ${detailSection('clipboard-check', 'مجموعی حاضری خلاصہ', vdAttBar(totalP, totalL, totalA))}
+                    </div>
+                </div>`;
+                showEntityDetail(`جماعت ڈیش بورڈ — ${escapeHtml(c.name)}`, html);
             }
             async function loadDashboard() {
                 const [students, teachers, classes, feeCols, expenses, attendance, exams, salaries, donations] = await Promise.all([
@@ -7974,37 +8916,76 @@ html[data-theme="dark"] body {
                 const gen = settings.find(s => s.key === 'general');
                 const mName = gen ? gen.madrasaName : 'مدرسہ';
                 const cls = st ? await dbGet('classes', st.classId) : null;
-                const html = `<div class="receipt-print">
-    <div class="r-header">
-      <h5 style="color:#1a6b3c;margin:0">${mName}</h5>
-      <p style="margin:0;font-size:.75rem">${gen ? gen.address : ''}</p>
-      <h6 style="margin:.5rem 0 0">فیس رسید</h6>
-    </div>
-    <div class="r-row"><span>رسید نمبر</span><span class="latin">${f.receiptNo || f.id}</span></div>
-    <div class="r-row"><span>تاریخ</span><span>${f.date || ''}</span></div>
-    <div class="r-row"><span>طالب علم</span><span>${st ? st.name : '—'}</span></div>
-    <div class="r-row"><span>والد کا نام</span><span>${st ? st.fatherName : '—'}</span></div>
-    <div class="r-row"><span>جماعت</span><span>${cls ? cls.name : '—'}</span></div>
-    <div class="r-row"><span>فیس کی قسم</span><span>${f.type || ''}</span></div>
-    <div class="r-row"><span>ماہ</span><span>${f.month || ''}</span></div>
-    <div class="r-row"><span>واجب الادا رقم</span><span>Rs ${(f.due || 0).toLocaleString()}</span></div>
-    <div class="r-row"><span>رعایت</span><span>Rs ${(f.discount || 0).toLocaleString()}</span></div>
-    <div class="r-row r-total"><span>ادا شدہ رقم</span><span>Rs ${(f.paid || 0).toLocaleString()}</span></div>
-    <div class="r-row"><span>ادائیگی طریقہ</span><span>${f.method || ''}</span></div>
-    <div class="r-row"><span>نوٹ</span><span>${f.note || '—'}</span></div>
-    <div class="print-footer" style="margin-top:1rem;text-align:center;font-size:.7rem;color:#666;border-top:1px dashed #ccc;padding-top:.5rem">
-      Created by: Yasin Ullah – Bannu Software Solutions | 03361593533
-    </div>
-  </div>`;
+                const due = f.due || 0;
+                const disc = f.discount || 0;
+                const paid = f.paid || 0;
+                const rem = Math.max(0, due - disc - paid);
+                const html = `<div class="receipt-print doc-voucher">
+                    <div class="doc-voucher-banner">
+                        <div class="doc-voucher-brand">
+                            <div class="doc-voucher-emblem"><i class="fa fa-mosque"></i></div>
+                            <div>
+                                <h5>${escapeHtml(mName)}</h5>
+                                <p>${gen ? escapeHtml(gen.address || '') : ''}${gen && gen.phone ? ' • ' + escapeHtml(gen.phone) : ''}</p>
+                            </div>
+                        </div>
+                        <div class="doc-voucher-tag">
+                            <div class="doc-voucher-pill"><i class="fa fa-receipt me-1"></i> فیس وصولی رسید</div>
+                            <div class="doc-voucher-num">رسید نمبر: <span class="latin">${escapeHtml(String(f.receiptNo || f.id))}</span></div>
+                        </div>
+                    </div>
+                    <div class="doc-voucher-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                            <span class="doc-stamp ${rem > 0 ? 'pending' : 'paid'}"><i class="fa fa-${rem > 0 ? 'clock' : 'check-circle'}"></i> ${rem > 0 ? 'جزوی ادا شدہ' : 'مکمل ادا شدہ (PAID)'}</span>
+                            <span class="text-muted" style="font-size:.85rem"><i class="fa fa-calendar-alt me-1"></i> تاریخِ وصولی: <strong>${escapeHtml(f.date || '—')}</strong></span>
+                        </div>
+                        <div class="doc-meta-grid">
+                            <div class="doc-meta-box">
+                                <div class="doc-meta-box-title"><i class="fa fa-user-graduate"></i> معلوماتِ طالب علم</div>
+                                <div class="doc-meta-line"><span>نام طالب علم</span><span>${st ? escapeHtml(st.name) : '—'}</span></div>
+                                <div class="doc-meta-line"><span>والد کا نام</span><span>${st ? escapeHtml(st.fatherName || '—') : '—'}</span></div>
+                                <div class="doc-meta-line"><span>داخلہ نمبر</span><span class="latin">${st ? escapeHtml(st.enrollNo || '—') : '—'}</span></div>
+                                <div class="doc-meta-line"><span>جماعت</span><span>${cls ? escapeHtml(cls.name) : '—'}</span></div>
+                            </div>
+                            <div class="doc-meta-box">
+                                <div class="doc-meta-box-title"><i class="fa fa-file-invoice"></i> تفصیلاتِ فیس</div>
+                                <div class="doc-meta-line"><span>فیس کی قسم</span><span>${escapeHtml(f.type || 'ماہانہ فیس')}</span></div>
+                                <div class="doc-meta-line"><span>ماہ / مدت</span><span>${escapeHtml(f.month || '—')}</span></div>
+                                <div class="doc-meta-line"><span>ادائیگی طریقہ</span><span><span class="badge-green">${escapeHtml(f.method || 'نقد')}</span></span></div>
+                                <div class="doc-meta-line"><span>نوٹ</span><span>${escapeHtml(f.note || '—')}</span></div>
+                            </div>
+                        </div>
+                        <div class="doc-amount-strip">
+                            <div class="doc-amt-card">
+                                <div class="doc-amt-lbl">واجب الادا رقم</div>
+                                <div class="doc-amt-num">Rs ${due.toLocaleString()}</div>
+                            </div>
+                            <div class="doc-amt-card gold-hl">
+                                <div class="doc-amt-lbl">رعایت / وظیفہ</div>
+                                <div class="doc-amt-num">Rs ${disc.toLocaleString()}</div>
+                            </div>
+                            <div class="doc-amt-card highlight">
+                                <div class="doc-amt-lbl">ادا شدہ رقم</div>
+                                <div class="doc-amt-num">Rs ${paid.toLocaleString()}</div>
+                            </div>
+                        </div>
+                        ${rem > 0 ? `<div class="alert alert-warning py-2 px-3 mb-2 d-flex justify-content-between align-items-center" style="font-size:.86rem"><span><i class="fa fa-info-circle me-1"></i> بقایا رقم (Remaining Balance)</span><strong>Rs ${rem.toLocaleString()}</strong></div>` : ''}
+                        <div class="doc-sigs">
+                            <div class="doc-sig-box">دستخط کیشیئر / اکاؤنٹنٹ</div>
+                            <div class="doc-sig-box">مہر و دستخط مہتمم</div>
+                        </div>
+                    </div>
+                    <div class="doc-voucher-footer print-footer">Created by: Yasin Ullah – Bannu Software Solutions | 03361593533</div>
+                </div>`;
                 document.getElementById('receiptBody').innerHTML = html;
                 document.getElementById('printArea').innerHTML = html;
-                new bootstrap.Modal(document.getElementById('receiptModal')).show();
+                bootstrap.Modal.getOrCreateInstance(document.getElementById('receiptModal')).show();
             }
             function printReceipt() { window.print(); }
             function downloadReceiptPDF() {
-                const element = document.querySelector('.receipt-print');
+                const element = document.querySelector('#receiptBody .receipt-print') || document.querySelector('.receipt-print');
                 if (!element) return;
-                const opt = { margin: 10, filename: 'Receipt.pdf', image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2 }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' } };
+                const opt = { margin: 8, filename: 'Fee_Receipt.pdf', image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, useCORS: true }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' } };
                 html2pdf().set(opt).from(element).save();
             }
             async function loadSalaryTable() {
@@ -8116,28 +9097,73 @@ html[data-theme="dark"] body {
                 const settings = await dbGetAll('settings');
                 const gen = settings.find(st => st.key === 'general');
                 const mName = gen ? gen.madrasaName : 'مدرسہ';
-                const html = `<div class="salary-slip">
-    <div class="ss-header">
-      <h5 style="margin:0;color:#1a6b3c">${mName}</h5>
-      <p style="margin:0;font-size:.75rem">${gen ? gen.address : ''}</p>
-      <h6 style="margin:.5rem 0 0">تنخواہ سلپ</h6>
-    </div>
-    <div class="r-row"><span>سلپ نمبر</span><span class="latin">${s.slipId || s.id}</span></div>
-    <div class="r-row"><span>استاد</span><span>${t ? t.name : '—'}</span></div>
-    <div class="r-row"><span>ماہ</span><span>${s.month || ''}</span></div>
-    <div class="r-row"><span>ادائیگی تاریخ</span><span>${s.date || ''}</span></div>
-    <div class="r-row"><span>مقررہ تنخواہ</span><span>Rs ${(s.fixedSalary || 0).toLocaleString()}</span></div>
-    ${s.absentDays ? `<div class="r-row"><span>غیر حاضری کٹوتی (${s.absentDays} دن)</span><span class="text-danger">- Rs ${(s.deduction || 0).toLocaleString()}</span></div>` : ''}
-    <div class="r-row r-total"><span>ادا شدہ رقم</span><span>Rs ${(s.paid || 0).toLocaleString()}</span></div>
-    <div class="r-row"><span>باقی رقم</span><span>Rs ${(s.balance || 0).toLocaleString()}</span></div>
-    <div class="r-row"><span>نوٹ</span><span>${s.note || '—'}</span></div>
-    <div class="print-footer" style="margin-top:1rem;text-align:center;font-size:.7rem;color:#666;border-top:1px dashed #ccc;padding-top:.5rem">
-      Created by: Yasin Ullah – Bannu Software Solutions | 03361593533
-    </div>
-  </div>`;
+                const fixed = s.fixedSalary || 0;
+                const ded = s.deduction || 0;
+                const paid = s.paid || 0;
+                const bal = s.balance || 0;
+                const html = `<div class="salary-slip doc-voucher">
+                    <div class="doc-voucher-banner">
+                        <div class="doc-voucher-brand">
+                            <div class="doc-voucher-emblem"><i class="fa fa-mosque"></i></div>
+                            <div>
+                                <h5>${escapeHtml(mName)}</h5>
+                                <p>${gen ? escapeHtml(gen.address || '') : ''}${gen && gen.phone ? ' • ' + escapeHtml(gen.phone) : ''}</p>
+                            </div>
+                        </div>
+                        <div class="doc-voucher-tag">
+                            <div class="doc-voucher-pill"><i class="fa fa-file-invoice-dollar me-1"></i> ماہانہ تنخواہ سلپ</div>
+                            <div class="doc-voucher-num">سلپ نمبر: <span class="latin">${escapeHtml(String(s.slipId || s.id))}</span></div>
+                        </div>
+                    </div>
+                    <div class="doc-voucher-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                            <span class="doc-stamp ${bal > 0 ? 'pending' : 'paid'}"><i class="fa fa-${bal > 0 ? 'clock' : 'check-circle'}"></i> ${bal > 0 ? 'بقایا واجب الادا' : 'مکمل ادا شدہ (SETTLED)'}</span>
+                            <span class="text-muted" style="font-size:.85rem"><i class="fa fa-calendar-alt me-1"></i> ادائیگی تاریخ: <strong>${escapeHtml(s.date || '—')}</strong></span>
+                        </div>
+                        <div class="doc-meta-grid">
+                            <div class="doc-meta-box">
+                                <div class="doc-meta-box-title"><i class="fa fa-user-tie"></i> معلوماتِ استاد / ملازم</div>
+                                <div class="doc-meta-line"><span>نام استاد</span><span>${t ? escapeHtml(t.name) : '—'}</span></div>
+                                <div class="doc-meta-line"><span>مضامین</span><span>${t ? escapeHtml(t.subjects || '—') : '—'}</span></div>
+                                <div class="doc-meta-line"><span>رابطہ</span><span>${t ? escapeHtml(t.mobile || '—') : '—'}</span></div>
+                            </div>
+                            <div class="doc-meta-box">
+                                <div class="doc-meta-box-title"><i class="fa fa-calendar-check"></i> تفصیلاتِ مشاہرہ</div>
+                                <div class="doc-meta-line"><span>ماہِ تنخواہ</span><span>${escapeHtml(s.month || '—')}</span></div>
+                                <div class="doc-meta-line"><span>غیر حاضری ایام</span><span>${s.absentDays || 0} دن</span></div>
+                                <div class="doc-meta-line"><span>نوٹ</span><span>${escapeHtml(s.note || '—')}</span></div>
+                            </div>
+                        </div>
+                        <div class="table-responsive mb-3">
+                            <table class="table table-sm table-bordered align-middle mb-0" style="font-size:.88rem">
+                                <thead><tr style="background:#edf7f1;color:#0f4c29"><th>تفصیل (Description)</th><th style="width:170px" class="text-center">رقم (PKR)</th></tr></thead>
+                                <tbody>
+                                    <tr><td>مقررہ بنیادی تنخواہ (Fixed Salary)</td><td class="text-center fw-bold">Rs ${fixed.toLocaleString()}</td></tr>
+                                    ${ded > 0 || s.absentDays ? `<tr><td class="text-danger">غیر حاضری کٹوتی (${s.absentDays || 0} دن)</td><td class="text-center fw-bold text-danger">- Rs ${ded.toLocaleString()}</td></tr>` : ''}
+                                    <tr style="background:#f8fbf9"><td><strong>قابلِ ادائیگی خالص تنخواہ (Net Payable)</strong></td><td class="text-center fw-bold">Rs ${Math.max(0, fixed - ded).toLocaleString()}</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="doc-amount-strip" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+                            <div class="doc-amt-card highlight">
+                                <div class="doc-amt-lbl">ادا شدہ رقم (Paid)</div>
+                                <div class="doc-amt-num">Rs ${paid.toLocaleString()}</div>
+                            </div>
+                            <div class="doc-amt-card ${bal > 0 ? 'red-hl' : ''}">
+                                <div class="doc-amt-lbl">باقی رقم (Balance)</div>
+                                <div class="doc-amt-num" style="${bal > 0 ? 'color:#b91c1c' : ''}">Rs ${bal.toLocaleString()}</div>
+                            </div>
+                        </div>
+                        <div class="doc-sigs">
+                            <div class="doc-sig-box">دستخط وصول کنندہ (استاد)</div>
+                            <div class="doc-sig-box">دستخط ناظمِ مالیات / مہتمم</div>
+                        </div>
+                    </div>
+                    <div class="doc-voucher-footer print-footer">Created by: Yasin Ullah – Bannu Software Solutions | 03361593533</div>
+                </div>`;
                 document.getElementById('salSlipBody').innerHTML = html;
                 document.getElementById('printArea').innerHTML = html;
-                new bootstrap.Modal(document.getElementById('salSlipModal')).show();
+                bootstrap.Modal.getOrCreateInstance(document.getElementById('salSlipModal')).show();
             }
             function printSalSlip() { window.print(); }
             async function loadExpensesTable() {
@@ -8165,7 +9191,30 @@ html[data-theme="dark"] body {
             async function viewExpenseReceipt(id) {
                 const e = await dbGet('expenses', id);
                 if (!e || !e.receiptImage) { showToast('info', 'اس خرچ کی کوئی رسید تصویر محفوظ نہیں'); return; }
-                showEntityDetail('خرچ رسید — ' + escapeHtml(e.category || ''), `<div class="text-center"><img src="${e.receiptImage}" style="max-width:100%;max-height:60vh;border-radius:8px;border:1px solid #ddd" alt="receipt"/><div class="mt-2 text-muted">${escapeHtml(e.date || '')} — Rs ${(e.amount || 0).toLocaleString()} (${escapeHtml(e.paidTo || '—')})</div></div>`);
+                const html = `<div class="vd-container">
+                    <div class="vd-expense-split">
+                        <div class="vd-receipt-stage">
+                            <img src="${e.receiptImage}" alt="خرچ رسید"/>
+                            <div class="mt-2"><a href="${e.receiptImage}" download="expense_receipt_${e.id}.png" class="vd-action-btn"><i class="fa fa-download"></i> تصویر محفوظ کریں</a></div>
+                        </div>
+                        <div>
+                            <div class="vd-section-card">
+                                <div class="vd-section-head"><h6 class="vd-section-title"><i class="fa fa-receipt"></i> خرچ کی مکمل تفصیل</h6></div>
+                                <div class="doc-amt-card highlight mb-3">
+                                    <div class="doc-amt-lbl">کل خرچ رقم</div>
+                                    <div class="doc-amt-num">Rs ${(e.amount || 0).toLocaleString()}</div>
+                                </div>
+                                <div class="d-flex flex-column gap-2">
+                                    ${vdField('tag', 'خرچ کی قسم', escapeHtml(e.category || '—'))}
+                                    ${vdField('user', 'وصول کنندہ / دکان', escapeHtml(e.paidTo || '—'))}
+                                    ${vdField('calendar-alt', 'تاریخ', escapeHtml(e.date || '—'))}
+                                    ${vdField('sticky-note', 'تفصیل / نوٹ', escapeHtml(e.note || e.description || '—'))}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+                showEntityDetail('خرچ رسید — ' + escapeHtml(e.category || ''), html);
             }
             async function openExpenseModal(id) {
                 document.getElementById('expenseId').value = '';
@@ -8548,10 +9597,21 @@ html[data-theme="dark"] body {
                 const cumObt = relatedExams.reduce((a, e) => a + (e.obtained || 0), 0);
                 const cumPct = cumTot > 0 ? Math.round((cumObt / cumTot) * 100) : 0;
                 const evalRes = await evaluateGradeFromScheme(cumPct);
-                const subjectsHtml = relatedExams.map(e => {
+                const isPass = evalRes.result === 'پاس';
+
+                const subjectsRows = relatedExams.map((e, idx) => {
                     const ep = parseFloat(String(e.percent || 0).replace('%', '')) || (e.total ? Math.round((e.obtained / e.total) * 100) : 0);
-                    return `<div class="r-row"><span>${escapeHtml(e.subject)}</span><span>${e.obtained}/${e.total} (${ep}%)</span></div>`;
+                    const subPass = (e.result || (ep >= 40 ? 'پاس' : 'فیل')) === 'پاس';
+                    return `<tr>
+                        <td class="text-center">${idx + 1}</td>
+                        <td><strong>${escapeHtml(e.subject)}</strong></td>
+                        <td class="text-center">${e.total || 0}</td>
+                        <td class="text-center fw-bold">${e.obtained || 0}</td>
+                        <td><div class="d-flex align-items-center gap-2"><div class="vd-mini-bar"><div style="width:${Math.min(100, ep)}%;background:${subPass ? '#16a34a' : '#dc2626'}"></div></div><span class="fw-semibold">${ep}%</span></div></td>
+                        <td class="text-center"><span class="badge-${subPass ? 'green' : 'red'}">${subPass ? 'پاس' : 'فیل'}</span></td>
+                    </tr>`;
                 }).join('');
+
                 const sameExam = allExams.filter(e => e.examName === ex.examName && e.classId === ex.classId);
                 const studentTotals = {};
                 sameExam.forEach(e => {
@@ -8562,33 +9622,70 @@ html[data-theme="dark"] body {
                 const sorted = Object.entries(studentTotals).sort((a, b) => (b[1].tot ? b[1].obt / b[1].tot : 0) - (a[1].tot ? a[1].obt / a[1].tot : 0));
                 const rank = sorted.findIndex(([sid]) => parseInt(sid) === ex.studentId) + 1;
                 const rankStr = rank > 0 ? `${rank} / ${sorted.length}` : '—';
-                const html = `<div class="receipt-print">
-    <div class="r-header">
-      <h5 style="color:#1a6b3c;margin:0">${escapeHtml(mName)}</h5>
-      <p style="margin:0;font-size:.75rem">${gen ? escapeHtml(gen.address || '') : ''}</p>
-      <h6 style="margin:.5rem 0 0">مجموعی نتیجہ کارڈ</h6>
-    </div>
-    <div class="r-row"><span>امتحان</span><span>${escapeHtml(ex.examName || '')}</span></div>
-    <div class="r-row"><span>طالب علم</span><span>${st ? escapeHtml(st.name) : '—'}</span></div>
-    <div class="r-row"><span>والد کا نام</span><span>${st ? escapeHtml(st.fatherName) : '—'}</span></div>
-    <div class="r-row"><span>جماعت</span><span>${cls ? escapeHtml(cls.name) : '—'}</span></div>
-    <div class="r-row"><span>تاریخ</span><span>${ex.date || ''}</span></div>
-    <hr>
-    <strong style="font-size:.82rem">مضامین کے نمبر:</strong>
-    ${subjectsHtml}
-    <hr>
-    <div class="r-row"><span>مجموعی نمبر</span><span><strong>${cumObt} / ${cumTot}</strong></span></div>
-    <div class="r-row"><span>مجموعی فیصد</span><span><strong>${cumPct}%</strong></span></div>
-    <div class="r-row"><span>جماعت میں پوزیشن</span><span><strong>${rankStr}</strong></span></div>
-    <div class="r-row r-total"><span>گریڈ</span><span>${escapeHtml(evalRes.grade)}</span></div>
-    <div class="r-row"><span>نتیجہ</span><span style="color:${evalRes.result === 'پاس' ? 'green' : 'red'};font-weight:bold">${evalRes.result}</span></div>
-    <div class="print-footer" style="margin-top:1rem;text-align:center;font-size:.7rem;color:#666;border-top:1px dashed #ccc;padding-top:.5rem">
-      Created by: Yasin Ullah – Bannu Software Solutions | 03361593533
-    </div>
-  </div>`;
+
+                const html = `<div class="receipt-print doc-voucher">
+                    <div class="doc-voucher-banner">
+                        <div class="doc-voucher-brand">
+                            <div class="doc-voucher-emblem"><i class="fa fa-graduation-cap"></i></div>
+                            <div>
+                                <h5>${escapeHtml(mName)}</h5>
+                                <p>${gen ? escapeHtml(gen.address || '') : ''}</p>
+                            </div>
+                        </div>
+                        <div class="doc-voucher-tag">
+                            <div class="doc-voucher-pill"><i class="fa fa-award me-1"></i> سرکاری مجموعی نتیجہ کارڈ</div>
+                            <div class="doc-voucher-num">${escapeHtml(ex.examName || 'سالانہ امتحان')}</div>
+                        </div>
+                    </div>
+                    <div class="doc-voucher-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                            <span class="doc-stamp ${isPass ? 'paid' : 'fail'}"><i class="fa fa-${isPass ? 'check-circle' : 'times-circle'}"></i> نتیجہ: ${escapeHtml(evalRes.result)}</span>
+                            <span class="text-muted" style="font-size:.85rem"><i class="fa fa-calendar-alt me-1"></i> تاریخ: <strong>${escapeHtml(ex.date || '—')}</strong></span>
+                        </div>
+                        <div class="doc-meta-grid">
+                            <div class="doc-meta-box">
+                                <div class="doc-meta-box-title"><i class="fa fa-user-graduate"></i> تفصیلاتِ طالب علم</div>
+                                <div class="doc-meta-line"><span>نام طالب علم</span><span>${st ? escapeHtml(st.name) : '—'}</span></div>
+                                <div class="doc-meta-line"><span>والد کا نام</span><span>${st ? escapeHtml(st.fatherName || '—') : '—'}</span></div>
+                                <div class="doc-meta-line"><span>داخلہ نمبر</span><span class="latin">${st ? escapeHtml(st.enrollNo || '—') : '—'}</span></div>
+                            </div>
+                            <div class="doc-meta-box">
+                                <div class="doc-meta-box-title"><i class="fa fa-book"></i> تفصیلاتِ امتحان</div>
+                                <div class="doc-meta-line"><span>امتحان</span><span>${escapeHtml(ex.examName || '—')}</span></div>
+                                <div class="doc-meta-line"><span>جماعت</span><span>${cls ? escapeHtml(cls.name) : '—'}</span></div>
+                                <div class="doc-meta-line"><span>کل مضامین</span><span>${relatedExams.length}</span></div>
+                            </div>
+                        </div>
+                        <div class="table-responsive mb-3">
+                            <table class="table table-sm table-bordered align-middle mb-0" style="font-size:.86rem">
+                                <thead><tr style="background:#edf7f1;color:#0f4c29"><th class="text-center" style="width:42px">#</th><th>مضمون (Subject)</th><th class="text-center">کل نمبر</th><th class="text-center">حاصل نمبر</th><th>فیصد کارکردگی</th><th class="text-center">کیفیت</th></tr></thead>
+                                <tbody>${subjectsRows}</tbody>
+                            </table>
+                        </div>
+                        <div class="doc-amount-strip">
+                            <div class="doc-amt-card">
+                                <div class="doc-amt-lbl">مجموعی حاصل نمبر</div>
+                                <div class="doc-amt-num">${cumObt} / ${cumTot}</div>
+                            </div>
+                            <div class="doc-amt-card highlight">
+                                <div class="doc-amt-lbl">مجموعی فیصد و گریڈ</div>
+                                <div class="doc-amt-num">${cumPct}% • ${escapeHtml(evalRes.grade)}</div>
+                            </div>
+                            <div class="doc-amt-card gold-hl">
+                                <div class="doc-amt-lbl"><i class="fa fa-trophy text-warning me-1"></i> جماعت میں پوزیشن</div>
+                                <div class="doc-amt-num">${rankStr}</div>
+                            </div>
+                        </div>
+                        <div class="doc-sigs">
+                            <div class="doc-sig-box">دستخط ناظمِ امتحانات</div>
+                            <div class="doc-sig-box">مہر و دستخط مہتمم</div>
+                        </div>
+                    </div>
+                    <div class="doc-voucher-footer print-footer">Created by: Yasin Ullah – Bannu Software Solutions | 03361593533</div>
+                </div>`;
                 document.getElementById('resultCardBody').innerHTML = html;
                 document.getElementById('printArea').innerHTML = html;
-                new bootstrap.Modal(document.getElementById('resultCardModal')).show();
+                bootstrap.Modal.getOrCreateInstance(document.getElementById('resultCardModal')).show();
             }
             function printResultCard() { window.print(); }
             async function loadTimetable() {
@@ -12080,23 +13177,64 @@ async function viewHifzReportCard(hsId) {
     const t = teachers.find(x => x.id === hs.teacherId);
     const gen = settings.find(s => s.key === 'general') || {};
     const compJuz = Object.entries(hs.juzStatus || {}).filter(([_, v]) => v === 'completed').map(([k]) => parseInt(k)).sort((a, b) => a - b);
+    const inProgJuz = Object.entries(hs.juzStatus || {}).filter(([_, v]) => v === 'in_progress').map(([k]) => parseInt(k));
     const pct = Math.round((compJuz.length / 30) * 100);
-    const recentProg = progress.filter(p => p.hifzStudentId === hs.id).sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 10);
+    const recentProg = progress.filter(p => p.hifzStudentId === hs.id).sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 12);
     const sEvals = evals.filter(e => e.hifzStudentId === hs.id);
-    const html = `
-        <div class="text-center mb-3 pb-2" style="border-bottom:2px solid var(--green-primary)">
-            <h5 style="color:var(--green-dark);margin:0">${escapeHtml(gen.madrasaName || 'مدرسہ')}</h5>
-            <h6 class="mt-1">حفظ القرآن پیشرفت رپورٹ کارڈ</h6>
+    const passedEvals = sEvals.filter(e => e.passed).length;
+
+    let juzCells = '';
+    for (let j = 1; j <= 30; j++) {
+        const stJ = (hs.juzStatus || {})[j] || (j === hs.currentJuz ? 'in_progress' : '');
+        juzCells += `<div class="vd-juz-cell ${stJ}" title="پارہ ${j}: ${JUZ_NAMES_UR[j - 1] || ''}">${j}</div>`;
+    }
+
+    const avatarHtml = st && st.photo
+        ? `<img src="${st.photo}" class="vd-avatar" alt="${escapeHtml(st.name)}"/>`
+        : `<div class="vd-avatar-placeholder"><i class="fa fa-quran" style="font-size:1.85rem"></i></div>`;
+
+    const html = `<div class="vd-container">
+        <div class="vd-hero">
+            <div class="vd-hero-inner">
+                <div class="vd-hero-main">
+                    ${avatarHtml}
+                    <div>
+                        <div style="font-size:.78rem;color:#f4d36e;font-weight:700;margin-bottom:.15rem">${escapeHtml(gen.madrasaName || 'مدرسہ')} — شعبہ حفظ القرآن</div>
+                        <h4 class="vd-hero-name">${st ? escapeHtml(st.name) : '—'}</h4>
+                        <div class="vd-hero-sub">ولدیت: <strong>${st ? escapeHtml(st.fatherName || '—') : '—'}</strong> • حفظ استاد: <strong>${t ? escapeHtml(t.name) : '—'}</strong></div>
+                        <div class="vd-hero-badges">
+                            <span class="vd-chip vd-chip-gold"><i class="fa fa-book-open"></i> موجودہ پارہ: ${hs.currentJuz || 1} (${JUZ_NAMES_UR[(hs.currentJuz || 1) - 1] || ''})</span>
+                            <span class="vd-chip vd-chip-green"><i class="fa fa-check-double"></i> ${compJuz.length} / 30 پارے مکمل (${pct}%)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="vd-hero-actions">
+                    ${st ? `<button type="button" class="vd-action-btn" onclick="viewStudent(${st.id})"><i class="fa fa-user"></i> مکمل پروفائل</button>` : ''}
+                </div>
+            </div>
         </div>
-        ${detailRow('طالب علم', st ? escapeHtml(st.name) : '—')}
-        ${detailRow('والد کا نام', st ? escapeHtml(st.fatherName || '') : '—')}
-        ${detailRow('حفظ استاد', t ? escapeHtml(t.name) : '—')}
-        ${detailRow('موجودہ پارہ', `پارہ ${hs.currentJuz || 1} (${JUZ_NAMES_UR[(hs.currentJuz || 1) - 1] || ''})`)}
-        ${detailRow('مکمل شدہ پارے', `<strong>${compJuz.length} / 30 (${pct}%)</strong>`)}
-        ${detailRow('مکمل پاروں کے نمبرز', compJuz.length ? compJuz.join('، ') : 'ابھی کوئی مکمل نہیں')}
-        ${detailSection('chart-line', `حالیہ سبق ریکارڈ (${recentProg.length})`, miniTable(['تاریخ', 'پارہ', 'صفحات', 'سبق معیار', 'سبقی', 'منزل'], recentProg.map(p => `<tr><td>${p.date}</td><td>${p.sabaqJuz || '—'}</td><td>${p.sabaqPages || 0}</td><td>${escapeHtml(p.sabaqQuality || '')}</td><td>${escapeHtml(p.sabqiJuz || '—')}</td><td>${escapeHtml(p.manzilJuz || '—')}</td></tr>`)))}
-        ${detailSection('clipboard-check', `امتحانات و جائزے (${sEvals.length})`, miniTable(['تاریخ', 'پارہ', 'قسم', 'غلطیاں', 'معیار', 'نتیجہ'], sEvals.map(e => `<tr><td>${e.date}</td><td>${e.juz}</td><td>${escapeHtml(e.evalType)}</td><td>${e.mistakes || 0}</td><td>${escapeHtml(e.quality)}</td><td>${e.passed ? 'کامیاب' : 'ناکام'}</td></tr>`)))}`;
-    showEntityDetail('حفظ رپورٹ: ' + (st ? escapeHtml(st.name) : ''), html);
+        <div class="vd-kpi-grid">
+            ${vdKpi('quran', 'emerald', 'مکمل شدہ پارے', `${compJuz.length} / 30`, `${pct}% تکمیل`)}
+            ${vdKpi('spinner', 'gold', 'جاری پارہ', `پارہ ${hs.currentJuz || 1}`, `${inProgJuz.length || 1} زیرِ حفظ`)}
+            ${vdKpi('chart-line', 'blue', 'یومیہ سبق ریکارڈ', `${recentProg.length}`, 'حالیہ اندراجات')}
+            ${vdKpi('award', 'emerald', 'جائزے / امتحانات', `${passedEvals} / ${sEvals.length}`, 'کامیاب جائزے')}
+        </div>
+        ${detailSection('th', '30 پاروں کا بصری نقشہ (Juz Progress Map)', `
+            <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+                <div class="d-flex gap-2 flex-wrap" style="font-size:.78rem">
+                    <span class="badge-green">مکمل (${compJuz.length})</span>
+                    <span class="badge-gold">جاری (${inProgJuz.length})</span>
+                    <span class="badge bg-light text-dark border">باقی (${Math.max(0, 30 - compJuz.length - inProgJuz.length)})</span>
+                </div>
+                <strong style="color:var(--green-primary)">${pct}% مکمل</strong>
+            </div>
+            <div class="progress mb-2" style="height:10px;border-radius:999px"><div class="progress-bar bg-success" style="width:${pct}%"></div></div>
+            <div class="vd-juz-strip">${juzCells}</div>
+        `)}
+        ${detailSection('chart-line', `حالیہ یومیہ سبق ریکارڈ (${recentProg.length})`, miniTable(['تاریخ', 'پارہ', 'صفحات', 'سبق معیار', 'سبقی', 'منزل'], recentProg.map(p => `<tr><td>${escapeHtml(p.date || '')}</td><td><strong>پارہ ${p.sabaqJuz || '—'}</strong></td><td>${p.sabaqPages || 0}</td><td><span class="badge-green">${escapeHtml(p.sabaqQuality || '')}</span></td><td>${escapeHtml(p.sabqiJuz || '—')}</td><td>${escapeHtml(p.manzilJuz || '—')}</td></tr>`)))}
+        ${detailSection('clipboard-check', `امتحانات و جائزے (${sEvals.length})`, miniTable(['تاریخ', 'پارہ', 'قسم', 'غلطیاں', 'معیار', 'نتیجہ'], sEvals.map(e => `<tr><td>${escapeHtml(e.date || '')}</td><td><strong>پارہ ${e.juz}</strong></td><td>${escapeHtml(e.evalType)}</td><td>${e.mistakes || 0}</td><td>${escapeHtml(e.quality)}</td><td><span class="badge-${e.passed ? 'green' : 'red'}">${e.passed ? 'کامیاب' : 'ناکام'}</span></td></tr>`)))}
+    </div>`;
+    showEntityDetail('حفظ پیشرفت رپورٹ — ' + (st ? escapeHtml(st.name) : ''), html);
 }
 
 // =========================================================================
