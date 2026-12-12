@@ -2606,6 +2606,390 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="مدرسہ سسٹم"/>
+<style id="mobile-nav-v2">
+/* ===================================================================
+   Mobile bottom navigation (v2)
+   4 role-aware primary tabs + a "More" bottom sheet with the full menu.
+   Replaces the old tiny, icon-only, horizontally scrolling bottom bar.
+   =================================================================== */
+#mobileTabbar,
+.nav-backdrop,
+.sidebar-close { display: none; }
+
+@media (max-width: 768px) {
+    :root {
+        --mobile-tabbar-h: 64px;
+    }
+
+    /* ---------- bottom tab bar ---------- */
+    #mobileTabbar {
+        display: flex;
+        position: fixed;
+        right: 0;
+        left: 0;
+        bottom: var(--bottom-inset, 0px);
+        z-index: 10000;
+        height: calc(var(--mobile-tabbar-h) + env(safe-area-inset-bottom, 0px));
+        padding: 3px 6px calc(3px + env(safe-area-inset-bottom, 0px));
+        gap: 2px;
+        align-items: stretch;
+        direction: rtl;
+        background: linear-gradient(180deg, #175c34 0%, #0f4a28 100%);
+        border-top: 1px solid rgba(255, 255, 255, .13);
+        box-shadow: 0 -6px 24px rgba(0, 0, 0, .24);
+        -webkit-tap-highlight-color: transparent;
+        transition: transform .25s cubic-bezier(.22, 1, .36, 1), bottom .15s ease;
+    }
+
+    #mobileTabbar .mtab {
+        flex: 1 1 0;
+        min-width: 0;
+        min-height: 52px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        padding: 3px 2px;
+        border: 0;
+        border-radius: 14px;
+        background: transparent;
+        color: rgba(255, 255, 255, .66);
+        font-family: var(--font-urdu);
+        font-size: .68rem;
+        font-weight: 600;
+        line-height: 1.1;
+        position: relative;
+        cursor: pointer;
+        transition: background .2s ease, color .2s ease, transform .12s ease;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+    }
+
+    #mobileTabbar .mtab i {
+        width: 28px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.18rem;
+        line-height: 1;
+        border-radius: 10px;
+        color: rgba(255, 255, 255, .72);
+        transition: color .2s ease, background .2s ease, transform .2s ease, box-shadow .2s ease;
+    }
+
+    #mobileTabbar .mtab span {
+        display: block;
+        max-width: 100%;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        font-size: .68rem;
+        letter-spacing: -.01em;
+    }
+
+    #mobileTabbar .mtab.active {
+        color: #fff;
+        background: linear-gradient(180deg, rgba(255, 255, 255, .15), rgba(255, 255, 255, .055));
+    }
+
+    #mobileTabbar .mtab.active i {
+        color: var(--gold);
+        background: rgba(201, 162, 39, .2);
+        transform: translateY(-1px) scale(1.07);
+        box-shadow: 0 0 14px rgba(201, 162, 39, .22);
+    }
+
+    #mobileTabbar .mtab.active::after {
+        content: '';
+        position: absolute;
+        top: 1px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 24px;
+        height: 3px;
+        border-radius: 0 0 4px 4px;
+        background: var(--gold);
+        box-shadow: 0 2px 8px rgba(201, 162, 39, .35);
+    }
+
+    #mobileTabbar .mtab:active {
+        transform: scale(.95);
+    }
+
+    #mobileTabbar .mtab:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: -2px;
+    }
+
+    #mobileTabbar .mtab-more i {
+        font-size: 1.3rem;
+    }
+
+    /* room for the bar, safe area and the browser's bottom toolbar */
+    #main-content,
+    #main-content.nav-hidden {
+        margin-bottom: calc(var(--mobile-tabbar-h) + env(safe-area-inset-bottom, 0px) + var(--bottom-inset, 0px)) !important;
+        transition: none !important;
+    }
+
+    /* hide the bar while a keyboard is open, so it never covers a field */
+    html.keyboard-open #mobileTabbar {
+        transform: translateY(calc(100% + 24px));
+    }
+
+    html.keyboard-open #main-content,
+    html.keyboard-open #main-content.nav-hidden {
+        margin-bottom: 0 !important;
+    }
+
+    /* ---------- backdrop ---------- */
+    .nav-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 10010;
+        background: rgba(0, 0, 0, .52);
+        -webkit-backdrop-filter: blur(2px);
+        backdrop-filter: blur(2px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .25s ease;
+    }
+
+    .nav-backdrop.show {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    /* ---------- full menu as a bottom sheet ---------- */
+    #sidebar {
+        top: auto !important;
+        bottom: var(--bottom-inset, 0px) !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        max-height: min(86dvh, 760px) !important;
+        flex-direction: column !important;
+        padding: 0 0 calc(6px + env(safe-area-inset-bottom, 0px)) !important;
+        border-top: 0 !important;
+        border-radius: 22px 22px 0 0 !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        z-index: 10020 !important;
+        background: linear-gradient(180deg, #1a5c35 0%, var(--green-dark) 58%, #0b3a1f 100%) !important;
+        box-shadow: 0 -18px 50px rgba(0, 0, 0, .48) !important;
+        transform: translateY(105%) !important;
+        visibility: hidden;
+        transition: transform .3s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .3s !important;
+    }
+
+    #sidebar.nav-open,
+    #sidebar.nav-open.hidden-scroll {
+        transform: translateY(0) !important;
+        visibility: visible;
+        transition: transform .3s cubic-bezier(.22, 1, .36, 1), visibility 0s linear 0s !important;
+    }
+
+    #sidebar.hidden-scroll {
+        transform: translateY(105%) !important;
+    }
+
+    /* drag handle */
+    #sidebar::before {
+        content: '';
+        display: block;
+        flex: 0 0 auto;
+        width: 46px;
+        height: 5px;
+        margin: 9px auto 5px;
+        border-radius: 99px;
+        background: rgba(255, 255, 255, .32);
+    }
+
+    #sidebar .sidebar-logo {
+        display: flex !important;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: .7rem;
+        padding: 4px 1rem 11px !important;
+        border-bottom: 1px solid rgba(255, 255, 255, .12);
+    }
+
+    #sidebar .sidebar-logo svg {
+        width: 34px;
+        height: 34px;
+    }
+
+    #sidebar .sidebar-logo h1 {
+        font-size: 1.1rem;
+        line-height: 1.25;
+    }
+
+    #sidebar .sidebar-logo p {
+        font-size: .78rem;
+    }
+
+    .sidebar-close {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 38px;
+        width: 38px;
+        height: 38px;
+        margin-inline-start: auto;
+        padding: 0;
+        border: 1px solid rgba(255, 255, 255, .18);
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .1);
+        color: #fff;
+        font-size: 1rem;
+        cursor: pointer;
+    }
+
+    .sidebar-close:active {
+        background: rgba(255, 255, 255, .2);
+        transform: scale(.95);
+    }
+
+    /* menu list */
+    #sideNav {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        width: 100% !important;
+        height: auto !important;
+        padding: .3rem .55rem .55rem !important;
+        gap: 1px;
+        overflow: visible !important;
+        scroll-snap-type: none !important;
+    }
+
+    #sidebar nav .nav-section {
+        display: block !important;
+        padding: .65rem .8rem .22rem !important;
+        color: rgba(201, 162, 39, .95) !important;
+        font-family: var(--font-urdu) !important;
+        font-size: .74rem !important;
+        font-weight: 700 !important;
+        letter-spacing: 0 !important;
+        text-transform: none !important;
+    }
+
+    #sideNav a {
+        display: flex !important;
+        flex: 0 0 auto !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: .7rem !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        height: auto !important;
+        min-height: 46px !important;
+        padding: .6rem .8rem !important;
+        margin: 0 !important;
+        border: none !important;
+        border-radius: 12px !important;
+        background: transparent !important;
+        color: rgba(255, 255, 255, .86) !important;
+        font-size: 1rem !important;
+        font-weight: 500;
+        line-height: 1.35 !important;
+        text-indent: 0 !important;
+        overflow: visible !important;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+        transition: background .18s ease, color .18s ease;
+    }
+
+    #sideNav a i {
+        flex: 0 0 24px;
+        width: 24px !important;
+        height: auto !important;
+        margin: 0 !important;
+        font-size: 1.05rem !important;
+        text-align: center;
+        color: rgba(255, 255, 255, .7) !important;
+        background: none !important;
+        box-shadow: none !important;
+        transform: none !important;
+        text-indent: 0 !important;
+    }
+
+    #sideNav a:active {
+        background: rgba(255, 255, 255, .13) !important;
+    }
+
+    #sideNav a.active {
+        background: rgba(255, 255, 255, .15) !important;
+        color: #fff !important;
+        box-shadow: inset -3px 0 0 var(--gold) !important;
+    }
+
+    #sideNav a.active i {
+        color: var(--gold) !important;
+    }
+
+    #sideNav a.active::after {
+        display: none !important;
+    }
+
+    #sidebar .sidebar-footer {
+        display: block !important;
+        padding: .75rem 1rem calc(.5rem + env(safe-area-inset-bottom, 0px)) !important;
+        font-size: .7rem;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, .55);
+    }
+
+    #activeUsersSection {
+        flex: 0 0 auto;
+    }
+
+    #syncStatusBar {
+        flex: 0 0 auto;
+        min-height: 38px;
+    }
+
+    /* keep the page behind the sheet still */
+    body.nav-open {
+        overflow: hidden !important;
+    }
+
+    /* keep alerts above the sheet and the tab bar */
+    .swal2-container {
+        z-index: 10060 !important;
+    }
+
+    /* reports shortcut now lives in the "More" sheet */
+    #topbar .topbar-reports {
+        display: none !important;
+    }
+}
+
+@media (min-width: 769px) {
+    #mobileTabbar,
+    .nav-backdrop,
+    .sidebar-close {
+        display: none !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #mobileTabbar,
+    #mobileTabbar .mtab,
+    #sidebar,
+    .nav-backdrop {
+        transition: none !important;
+    }
+}
+</style>
 </head>
 <body>
 <div class="animate__animated animate__fadeIn" id="loginPage">
@@ -2694,6 +3078,9 @@
 <h1>مدرسہ سسٹم</h1>
 <p id="sidebarMadrasaName">Bannu Software Solutions</p>
 </div>
+<button class="sidebar-close" type="button" onclick="closeMobileMenu()" aria-label="مینو بند کریں">
+<i class="fa fa-times" aria-hidden="true"></i>
+</button>
 </div>
 <nav id="sideNav">
 <span class="nav-section">مرکزی</span>
@@ -2755,14 +3142,16 @@
 <div>WhatsApp: 03361593533</div>
 </div>
 </div>
+<div class="nav-backdrop" id="navBackdrop" onclick="closeMobileMenu()" aria-hidden="true"></div>
+<nav id="mobileTabbar" aria-label="بنیادی نیویگیشن"></nav>
 <div id="main-content">
 <div id="topbar">
 <div style="display:flex;align-items:center;gap:.75rem">
-<button class="menu-toggle" onclick="toggleSidebar()"><i class="fa fa-bars"></i></button>
+<button class="menu-toggle" onclick="toggleSidebar()" aria-label="مینو"><i class="fa fa-bars"></i></button>
 <span class="page-title" id="pageTitle">ڈیش بورڈ</span>
 </div>
 <div class="topbar-right">
-<button class="btn-outline-green" onclick="showPage('reports')" title="رپورٹس"><i class="fa fa-chart-line"></i></button>
+<button class="btn-outline-green topbar-reports" onclick="showPage('reports')" title="رپورٹس" aria-label="رپورٹس"><i class="fa fa-chart-line"></i></button>
 <button class="btn-outline-green" id="manualSyncBtn" onclick="manualSync()" style="display:none;" title="دستی مطابقت"><i class="fa fa-sync"></i></button>
 <div class="user-badge" onclick="showPage('settings')">
 <i class="fa fa-user-circle text-success"></i>
@@ -5839,6 +6228,9 @@
                 Swal.fire({ title: 'لاگ آوٹ', text: 'کیا آپ واقعی لاگ آوٹ کرنا چاہتے ہیں؟', icon: 'question', showCancelButton: true, confirmButtonText: 'ہاں', cancelButtonText: 'نہیں', confirmButtonColor: '#1a6b3c' }).then(r => { if (r.isConfirmed) doLogout(); });
             }
             function doLogout() {
+                document.getElementById('sidebar')?.classList.remove('nav-open');
+                document.getElementById('navBackdrop')?.classList.remove('show');
+                document.body.classList.remove('nav-open');
                 currentUser = null;
                 localStorage.removeItem('loggedInUser');
                 clearTimeout(idleTimer);
@@ -5967,6 +6359,148 @@
                     });
                 } catch (e) { }
             }
+            const MOBILE_TAB_META = {
+                dashboard: { label: 'ڈیش بورڈ', icon: 'fa-home' },
+                students: { label: 'طلبا', icon: 'fa-users' },
+                teachers: { label: 'اساتذہ', icon: 'fa-chalkboard-teacher' },
+                classes: { label: 'جماعتیں', icon: 'fa-school' },
+                idcards: { label: 'کارڈز', icon: 'fa-id-badge' },
+                feestructure: { label: 'فیس ڈھانچہ', icon: 'fa-list-alt' },
+                feecollection: { label: 'فیس', icon: 'fa-money-bill-wave' },
+                fines: { label: 'جرمانے', icon: 'fa-balance-scale-left' },
+                donations: { label: 'عطیات', icon: 'fa-hand-holding-heart' },
+                salary: { label: 'تنخواہ', icon: 'fa-wallet' },
+                expenses: { label: 'اخراجات', icon: 'fa-receipt' },
+                hifz: { label: 'حفظ', icon: 'fa-quran' },
+                attendance: { label: 'حاضری', icon: 'fa-clipboard-check' },
+                exams: { label: 'امتحانات', icon: 'fa-pen-nib' },
+                timetable: { label: 'ٹائم ٹیبل', icon: 'fa-calendar-week' },
+                library: { label: 'کتب خانہ', icon: 'fa-book-reader' },
+                hostel: { label: 'ہاسٹل', icon: 'fa-bed' },
+                staffattendance: { label: 'عملہ حاضری', icon: 'fa-user-clock' },
+                inventory: { label: 'انوینٹری', icon: 'fa-boxes' },
+                certificates: { label: 'اسناد', icon: 'fa-certificate' },
+                promotions: { label: 'ترقی', icon: 'fa-level-up-alt' },
+                reports: { label: 'رپورٹس', icon: 'fa-chart-bar' },
+                settings: { label: 'ترتیبات', icon: 'fa-cog' }
+            };
+
+            const MOBILE_PRIMARY_BY_ROLE = {
+                admin: ['dashboard', 'students', 'feecollection', 'attendance'],
+                teacher: ['dashboard', 'students', 'attendance', 'hifz'],
+                hifzteacher: ['dashboard', 'hifz', 'students', 'attendance'],
+                accountant: ['dashboard', 'feecollection', 'expenses', 'reports'],
+                librarian: ['dashboard', 'library', 'inventory', 'reports'],
+                hostelwarden: ['dashboard', 'hostel', 'students', 'inventory'],
+                clerk: ['dashboard', 'students', 'feecollection', 'attendance']
+            };
+
+            const MOBILE_FALLBACK_ORDER = [
+                'dashboard', 'students', 'feecollection', 'attendance', 'hifz', 'exams',
+                'library', 'inventory', 'reports', 'expenses', 'hostel', 'teachers',
+                'classes', 'fines', 'donations', 'salary', 'timetable', 'certificates',
+                'promotions', 'settings', 'staffattendance', 'idcards', 'feestructure'
+            ];
+
+            function getMobilePrimaryPages() {
+                const role = currentUser ? currentUser.role : 'admin';
+                const preferred = (MOBILE_PRIMARY_BY_ROLE[role] || MOBILE_PRIMARY_BY_ROLE.admin)
+                    .filter(p => canOpenPage(p));
+                const pages = preferred.slice(0, 4);
+                if (pages.length < 4) {
+                    for (const p of MOBILE_FALLBACK_ORDER) {
+                        if (pages.length >= 4) break;
+                        if (!pages.includes(p) && canOpenPage(p)) pages.push(p);
+                    }
+                }
+                return pages;
+            }
+
+            function renderMobileTabbar(activePage) {
+                const nav = document.getElementById('mobileTabbar');
+                if (!nav) return;
+                const pages = getMobilePrimaryPages();
+                const moreActive = !pages.includes(activePage);
+                const tabs = pages.map(p => {
+                    const meta = MOBILE_TAB_META[p] || { label: p, icon: 'fa-circle' };
+                    const isActive = p === activePage;
+                    return `<button type="button" class="mtab${isActive ? ' active' : ''}" data-page="${p}" onclick="showPage('${p}')" aria-label="${meta.label}"${isActive ? ' aria-current="page"' : ''}>
+                        <i class="fa ${meta.icon}" aria-hidden="true"></i><span>${meta.label}</span>
+                    </button>`;
+                }).join('');
+                nav.innerHTML = tabs + `<button type="button" class="mtab mtab-more${moreActive ? ' active' : ''}" onclick="toggleMobileMenu()" aria-label="مزید مینو" aria-controls="sidebar" aria-expanded="false">
+                    <i class="fa fa-ellipsis" aria-hidden="true"></i><span>مزید</span>
+                </button>`;
+                nav.setAttribute('aria-label', 'بنیادی نیویگیشن');
+            }
+
+            function currentActivePageName() {
+                const el = document.querySelector('.page-view.active');
+                return el ? el.id.replace('page-', '') : 'dashboard';
+            }
+
+            function updateMobileTabbarActive(page) {
+                const nav = document.getElementById('mobileTabbar');
+                if (!nav) return;
+                const pages = getMobilePrimaryPages();
+                nav.querySelectorAll('.mtab').forEach(btn => {
+                    if (btn.classList.contains('mtab-more')) {
+                        btn.classList.toggle('active', !pages.includes(page));
+                        btn.setAttribute('aria-expanded', document.body.classList.contains('nav-open') ? 'true' : 'false');
+                        return;
+                    }
+                    const isActive = btn.dataset.page === page;
+                    btn.classList.toggle('active', isActive);
+                    if (isActive) btn.setAttribute('aria-current', 'page');
+                    else btn.removeAttribute('aria-current');
+                });
+            }
+
+            function openMobileMenu() {
+                if (window.innerWidth > 768 || !currentUser) return;
+                const sidebar = document.getElementById('sidebar');
+                const backdrop = document.getElementById('navBackdrop');
+                const moreBtn = document.querySelector('#mobileTabbar .mtab-more');
+                if (!sidebar) return;
+                sidebar.classList.add('nav-open');
+                sidebar.scrollTop = 0;
+                if (backdrop) {
+                    backdrop.classList.add('show');
+                    backdrop.setAttribute('aria-hidden', 'false');
+                }
+                document.body.classList.add('nav-open');
+                if (moreBtn) moreBtn.setAttribute('aria-expanded', 'true');
+                document.querySelectorAll('#mobileTabbar .mtab').forEach(btn => {
+                    btn.classList.toggle('active', btn.classList.contains('mtab-more'));
+                });
+                const closeBtn = sidebar.querySelector('.sidebar-close');
+                if (closeBtn) setTimeout(() => closeBtn.focus({ preventScroll: true }), 220);
+            }
+
+            function closeMobileMenu() {
+                const sidebar = document.getElementById('sidebar');
+                const backdrop = document.getElementById('navBackdrop');
+                const wasOpen = document.body.classList.contains('nav-open');
+                if (sidebar) sidebar.classList.remove('nav-open');
+                if (backdrop) {
+                    backdrop.classList.remove('show');
+                    backdrop.setAttribute('aria-hidden', 'true');
+                }
+                document.body.classList.remove('nav-open');
+                const moreBtn = document.querySelector('#mobileTabbar .mtab-more');
+                if (moreBtn) moreBtn.setAttribute('aria-expanded', 'false');
+                updateMobileTabbarActive(currentActivePageName());
+                if (wasOpen && window.innerWidth <= 768) {
+                    const activeTab = document.querySelector('#mobileTabbar .mtab.active') || document.querySelector('#mobileTabbar .mtab');
+                    if (activeTab) activeTab.focus({ preventScroll: true });
+                }
+            }
+
+            function toggleMobileMenu() {
+                if (document.body.classList.contains('nav-open')) closeMobileMenu();
+                else openMobileMenu();
+            }
+
             function showPage(page) {
                 if (!canOpenPage(page)) page = 'dashboard';
                 document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
@@ -5977,6 +6511,8 @@
                 const titles = { dashboard: 'ڈیش بورڈ', students: 'طلبا', teachers: 'اساتذہ', classes: 'جماعتیں', idcards: 'شناختی کارڈز', feestructure: 'فیس ڈھانچہ', feecollection: 'فیس وصولی', fines: 'جرمانے و بقایا', donations: 'عطیات و زکوٰۃ', salary: 'تنخواہ', expenses: 'اخراجات', hifz: 'حفظ ڈیپارٹمنٹ', attendance: 'حاضری', exams: 'امتحان و نتائج', timetable: 'ٹائم ٹیبل', library: 'کتب خانہ', hostel: 'دارالاقامہ', staffattendance: 'عملہ حاضری', inventory: 'انوینٹری', certificates: 'اسناد و سرٹیفکیٹ', promotions: 'سالانہ ترقی', reports: 'رپورٹس', settings: 'ترتیبات' };
                 document.getElementById('pageTitle').textContent = titles[page] || page;
                 applyRoleUI();
+                renderMobileTabbar(page);
+                closeMobileMenu();
                 switch (page) {
                     case 'dashboard': loadDashboard(); break;
                     case 'students': loadStudentsTable(); break;
@@ -6002,32 +6538,33 @@
                     case 'reports': loadReport(); break;
                     case 'settings': loadUsersTable(); loadAuditLog(); break;
                 }
+                requestAnimationFrame(() => {
+                    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+                    const scroller = document.getElementById('main-content');
+                    if (scroller) scroller.scrollTop = 0;
+                });
                 return false;
             }
             function toggleSidebar() {
-                if (window.innerWidth > 768) {
-                    const sb = document.getElementById('sidebar');
-                    sb.classList.toggle('collapsed');
-                    const isCollapsed = sb.classList.contains('collapsed');
-                    localStorage.setItem('sidebarCollapsed', isCollapsed);
-                    const icon = document.querySelector('.menu-toggle i');
-                    if (icon) icon.className = isCollapsed ? 'fa fa-chevron-left' : 'fa fa-bars';
-                }
-            }
-            let lastScrollY = window.scrollY;
-            window.addEventListener('scroll', () => {
                 if (window.innerWidth <= 768) {
-                    const sidebar = document.getElementById('sidebar');
-                    const mainContent = document.getElementById('main-content');
-                    if (window.scrollY > lastScrollY && window.scrollY > 50) {
-                        sidebar.classList.add('hidden-scroll');
-                        mainContent.classList.add('nav-hidden');
-                    } else {
-                        sidebar.classList.remove('hidden-scroll');
-                        mainContent.classList.remove('nav-hidden');
-                    }
+                    toggleMobileMenu();
+                    return;
                 }
-                lastScrollY = window.scrollY;
+                const sb = document.getElementById('sidebar');
+                sb.classList.toggle('collapsed');
+                const isCollapsed = sb.classList.contains('collapsed');
+                localStorage.setItem('sidebarCollapsed', isCollapsed);
+                const icon = document.querySelector('.menu-toggle i');
+                if (icon) icon.className = isCollapsed ? 'fa fa-chevron-left' : 'fa fa-bars';
+            }
+            /* The old auto-hide-on-scroll behaviour is intentionally removed:
+               the new bottom tab bar stays visible so every main page is one tap away. */
+            document.addEventListener('keydown', event => {
+                if (event.key === 'Escape') closeMobileMenu();
+            });
+            document.addEventListener('show.bs.modal', () => closeMobileMenu());
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 768) closeMobileMenu();
             }, { passive: true });
             /* === Chrome Android Bottom Toolbar Detection ===
                Uses visualViewport API to detect if Chrome's address bar
@@ -6036,11 +6573,18 @@
                 function updateBottomInset() {
                     if (window.innerWidth > 768) {
                         document.documentElement.style.setProperty('--bottom-inset', '0px');
+                        document.documentElement.classList.remove('keyboard-open');
                         return;
                     }
                     if (window.visualViewport) {
                         const vv = window.visualViewport;
                         const layoutH = document.documentElement.clientHeight;
+                        const keyboardOpen = layoutH - vv.height > 160;
+                        document.documentElement.classList.toggle('keyboard-open', keyboardOpen);
+                        if (keyboardOpen) {
+                            document.documentElement.style.setProperty('--bottom-inset', '0px');
+                            return;
+                        }
                         const visualBottom = vv.offsetTop + vv.height;
                         const bottomGap = Math.max(0, Math.round(layoutH - visualBottom));
                         document.documentElement.style.setProperty('--bottom-inset', bottomGap + 'px');
@@ -9531,6 +10075,17 @@
                 if (!autoSyncEnabled) return { synced: false, reason: 'auto_sync_disabled' };
                 if (!navigator.onLine) { updateSyncStatus('offline', 'آف لائن'); return { synced: false, reason: 'offline' }; }
                 if (syncInProgress) return { synced: false, reason: 'in_progress' };
+                // Google Drive is optional. Do not trigger a sign-in prompt (or an
+                // offline error toast) for users who never connected Drive, and
+                // skip it in packaged builds where Google Identity Services is absent.
+                if (!gdAccessToken && !localStorage.getItem('gdEmail')) {
+                    updateSyncStatus('offline', 'گوگل ڈرائیو منسلک نہیں');
+                    return { synced: false, reason: 'not_connected' };
+                }
+                if (typeof google === 'undefined') {
+                    updateSyncStatus('offline', 'گوگل ڈرائیو دستیاب نہیں');
+                    return { synced: false, reason: 'google_unavailable' };
+                }
                 try {
                     await gdRequestToken();
                 } catch (e) { return { synced: false, reason: 'auth_failed' }; }
@@ -9613,6 +10168,10 @@
                         hideAppLoader();
                         if (result.synced) {
                             showToast('success', result.merged ? 'مطابقت کامیاب! نئے ڈیٹا ضم ہو گئے' : 'مطابقت کامیاب! ڈیٹا تازہ ترین ہے');
+                        } else if (result.reason === 'not_connected') {
+                            showToast('info', 'گوگل ڈرائیو منسلک نہیں۔ ترتیبات سے رابطہ قائم کریں');
+                        } else if (result.reason === 'google_unavailable') {
+                            showToast('info', 'اس ورژن میں گوگل ڈرائیو مطابقت دستیاب نہیں');
                         } else {
                             showToast('warning', 'مطابقت نہیں ہو سکی: ' + (result.reason || 'unknown'));
                         }
